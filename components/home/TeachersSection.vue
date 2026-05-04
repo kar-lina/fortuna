@@ -1,0 +1,50 @@
+<script setup lang="ts">
+import SectionHeading from "@/components/ui/SectionHeading.vue";
+import TeacherCard from "@/components/ui/TeacherCard.vue";
+import type { TeachersContent } from "@/types/home";
+
+defineProps<{
+  content: TeachersContent;
+}>();
+</script>
+
+<template>
+  <section :id="content.id" class="section">
+    <div class="container">
+      <div :class="$style.layout">
+        <SectionHeading
+          :label="content.label"
+          :title="content.title"
+          :description="content.description"
+        />
+
+        <div :class="$style.grid">
+          <TeacherCard
+            v-for="item in content.items"
+            :key="item.name"
+            :content="item"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style module lang="scss">
+.layout {
+  display: grid;
+  gap: 28px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
