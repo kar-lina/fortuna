@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import OfferCard from "@/components/ui/OfferCard.vue";
-import SectionHeading from "@/components/ui/SectionHeading.vue";
+// #region Imports
+import OfferCard from "@/components/common/OfferCard.vue";
+import SectionHeading from "@/components/common/SectionHeading.vue";
 import type { OffersContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: OffersContent;
 }>();
+// #endregion
 </script>
 
 <template>

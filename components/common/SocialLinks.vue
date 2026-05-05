@@ -1,10 +1,14 @@
 <script setup lang="ts">
+// #region Imports
 import type { SocialLink } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   items: SocialLink[];
   inverted?: boolean;
 }>();
+// #endregion
 </script>
 
 <template>

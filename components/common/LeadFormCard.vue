@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import ActionLink from "@/components/ui/ActionLink.vue";
+// #region Imports
+import ActionLink from "@/components/common/ActionLink.vue";
 import type { FormContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: FormContent;
   compact?: boolean;
 }>();
+// #endregion
 </script>
 
 <template>
@@ -25,7 +29,7 @@ defineProps<{
         :type="field.type"
         :placeholder="field.placeholder"
         :class="$style.input"
-      />
+      >
     </label>
 
     <ActionLink :action="content.button" />

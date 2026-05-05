@@ -1,9 +1,13 @@
 <script setup lang="ts">
+// #region Imports
 import type { ContactCardContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   items: ContactCardContent[];
 }>();
+// #endregion
 </script>
 
 <template>

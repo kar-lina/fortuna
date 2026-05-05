@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import SectionHeading from "@/components/ui/SectionHeading.vue";
+// #region Imports
+import SectionHeading from "@/components/common/SectionHeading.vue";
 import type { AboutContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: AboutContent;
 }>();
+// #endregion
 </script>
 
 <template>

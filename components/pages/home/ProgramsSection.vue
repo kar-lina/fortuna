@@ -1,12 +1,16 @@
 <script setup lang="ts">
-import ActionLink from "@/components/ui/ActionLink.vue";
-import ProgramCard from "@/components/ui/ProgramCard.vue";
-import SectionHeading from "@/components/ui/SectionHeading.vue";
+// #region Imports
+import ActionLink from "@/components/common/ActionLink.vue";
+import ProgramCard from "@/components/common/ProgramCard.vue";
+import SectionHeading from "@/components/common/SectionHeading.vue";
 import type { ProgramsContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: ProgramsContent;
 }>();
+// #endregion
 </script>
 
 <template>

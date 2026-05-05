@@ -1,11 +1,15 @@
 <script setup lang="ts">
+// #region Imports
 import StudioMark from "@/assets/icons/studio-mark.svg";
-import SocialLinks from "@/components/ui/SocialLinks.vue";
+import SocialLinks from "@/components/common/SocialLinks.vue";
 import type { FooterContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: FooterContent;
 }>();
+// #endregion
 </script>
 
 <template>

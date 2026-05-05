@@ -1,0 +1,31 @@
+{
+    "extends": [
+        "stylelint-config-standard-scss"
+    ],
+    "rules": {
+        "alpha-value-notation": null,
+        "color-function-alias-notation": null,
+        "color-function-notation": null,
+        "media-feature-range-notation": null,
+        "selector-class-pattern": null,
+        "value-keyword-case": [
+            "lower",
+            {
+                "ignoreKeywords": [
+                    "currentColor",
+                    "optimizeLegibility"
+                ]
+            }
+        ]
+    },
+    "overrides": [
+        {
+            "files": [
+                "**/*.{vue,html}"
+            ],
+            "extends": [
+                "stylelint-config-html"
+            ]
+        }
+    ]
+}

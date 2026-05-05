@@ -1,11 +1,17 @@
 <script setup lang="ts">
+// #region Imports
 import type { ActionLink } from "@/types/home";
+// #endregion
 
+// #region Props
 const props = defineProps<{
   action: ActionLink;
 }>();
+// #endregion
 
+// #region Computed
 const isExternal = computed(() => props.action.href.startsWith("http"));
+// #endregion
 </script>
 
 <template>

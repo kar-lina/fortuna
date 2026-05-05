@@ -1,12 +1,16 @@
 <script setup lang="ts">
-import ContactList from "@/components/ui/ContactList.vue";
-import LeadFormCard from "@/components/ui/LeadFormCard.vue";
-import SectionHeading from "@/components/ui/SectionHeading.vue";
+// #region Imports
+import ContactList from "@/components/common/ContactList.vue";
+import LeadFormCard from "@/components/common/LeadFormCard.vue";
+import SectionHeading from "@/components/common/SectionHeading.vue";
 import type { ContactsContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: ContactsContent;
 }>();
+// #endregion
 </script>
 
 <template>
@@ -27,9 +31,9 @@ defineProps<{
             <p :class="$style.mapLabel">{{ content.mapNote.title }}</p>
             <p :class="$style.mapText">{{ content.mapNote.text }}</p>
             <div :class="$style.mapVisual" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
+              <span />
+              <span />
+              <span />
             </div>
           </article>
 

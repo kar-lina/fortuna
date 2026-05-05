@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import ActionLink from "@/components/ui/ActionLink.vue";
-import LeadFormCard from "@/components/ui/LeadFormCard.vue";
+// #region Imports
+import ActionLink from "@/components/common/ActionLink.vue";
 import type { HeroContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: HeroContent;
 }>();
+// #endregion
 </script>
 
 <template>
@@ -16,6 +19,7 @@ defineProps<{
           <p :class="$style.eyebrow">{{ content.eyebrow }}</p>
           <h1 :class="$style.title">{{ content.title }}</h1>
           <p :class="$style.description">{{ content.description }}</p>
+          <p :class="$style.description">{{ content.description_2 }}</p>
 
           <ul :class="$style.bullets">
             <li v-for="item in content.bullets" :key="item">{{ item }}</li>
@@ -35,7 +39,7 @@ defineProps<{
         </div>
 
         <div :class="$style.visual">
-          <div :class="$style.orbit"></div>
+          <div :class="$style.orbit" />
           <div :class="$style.cards">
             <article
               v-for="item in content.visualCards"
@@ -47,7 +51,7 @@ defineProps<{
             </article>
           </div>
 
-          <LeadFormCard :content="content.form" />
+          <!-- <LeadFormCard :content="content.form" /> -->
         </div>
       </div>
     </div>
@@ -61,7 +65,7 @@ defineProps<{
 }
 
 .layout {
-  display: grid;
+  // display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
   gap: 28px;
   align-items: start;
@@ -82,7 +86,7 @@ defineProps<{
 }
 
 .title {
-  max-width: 760px;
+  // max-width: 760px;
   margin: 18px 0 0;
   font-size: clamp(3.3rem, 7.2vw, 6.8rem);
   line-height: 0.92;
@@ -90,17 +94,18 @@ defineProps<{
 }
 
 .description {
-  max-width: 640px;
+  // max-width: 640px;
   margin: 26px 0 0;
   color: rgba($color-text, 0.78);
-  font-size: 1.08rem;
+  font-size: 1.8rem;
   line-height: 1.7;
 }
 
 .bullets {
-  display: grid;
+  display: flex;
   gap: 12px;
-  max-width: 540px;
+
+  // max-width: 540px;
   margin: 30px 0 0;
   padding: 0;
   list-style: none;
@@ -115,6 +120,8 @@ defineProps<{
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba($color-text, 0.08);
+  flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .bullets li::before {

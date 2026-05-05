@@ -1,10 +1,12 @@
 <script setup lang="ts">
-const props = defineProps<{
+// #region Props
+defineProps<{
   label: string;
   title: string;
   description: string;
   tone?: "dark" | "light";
 }>();
+// #endregion
 </script>
 
 <template>

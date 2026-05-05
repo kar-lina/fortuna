@@ -1,12 +1,15 @@
 <script setup lang="ts">
+// #region Imports
 import StudioMark from "@/assets/icons/studio-mark.svg";
-import ActionLink from "@/components/ui/ActionLink.vue";
-import SocialLinks from "@/components/ui/SocialLinks.vue";
+import SocialLinks from "@/components/common/SocialLinks.vue";
 import type { HeaderContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: HeaderContent;
 }>();
+// #endregion
 </script>
 
 <template>
@@ -33,10 +36,8 @@ defineProps<{
         </nav>
 
         <div :class="$style.meta">
-          <a :href="content.scheduleLink.href" :class="$style.metaLink">{{ content.scheduleLink.label }}</a>
           <a :href="content.phone.href" :class="$style.phone">{{ content.phone.label }}</a>
           <SocialLinks :items="content.socials" />
-          <ActionLink :action="content.cta" />
         </div>
       </div>
     </div>

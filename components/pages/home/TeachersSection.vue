@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import SectionHeading from "@/components/ui/SectionHeading.vue";
-import TeacherCard from "@/components/ui/TeacherCard.vue";
+// #region Imports
+import SectionHeading from "@/components/common/SectionHeading.vue";
+import TeacherCard from "@/components/common/TeacherCard.vue";
 import type { TeachersContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: TeachersContent;
 }>();
+// #endregion
 </script>
 
 <template>

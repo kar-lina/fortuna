@@ -1,10 +1,14 @@
 <script setup lang="ts">
-import ActionLink from "@/components/ui/ActionLink.vue";
+// #region Imports
+import ActionLink from "@/components/common/ActionLink.vue";
 import type { OfferItem } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: OfferItem;
 }>();
+// #endregion
 </script>
 
 <template>

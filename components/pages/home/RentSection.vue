@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import ActionLink from "@/components/ui/ActionLink.vue";
-import SectionHeading from "@/components/ui/SectionHeading.vue";
+// #region Imports
+import ActionLink from "@/components/common/ActionLink.vue";
+import SectionHeading from "@/components/common/SectionHeading.vue";
 import type { RentContent } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: RentContent;
 }>();
+// #endregion
 </script>
 
 <template>
@@ -27,9 +31,9 @@ defineProps<{
         </div>
 
         <div :class="$style.visual" aria-hidden="true">
-          <div :class="$style.floor"></div>
-          <div :class="$style.pillar"></div>
-          <div :class="$style.glow"></div>
+          <div :class="$style.floor" />
+          <div :class="$style.pillar" />
+          <div :class="$style.glow" />
         </div>
       </div>
     </div>

@@ -1,10 +1,14 @@
 <script setup lang="ts">
+// #region Imports
 import type { FeaturedProgram, ProgramCategory } from "@/types/home";
+// #endregion
 
+// #region Props
 defineProps<{
   content: ProgramCategory | FeaturedProgram;
   variant: "category" | "featured";
 }>();
+// #endregion
 </script>
 
 <template>
