@@ -25,33 +25,37 @@ defineProps<{
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 1.8rem;
 }
 
 .card {
-  padding: 22px;
-  border: 1px solid rgba(255, 250, 246, 0.12);
-  border-radius: 24px;
-  background: rgba(255, 250, 246, 0.06);
+  padding: 2.2rem;
+  border-radius: 2.4rem;
+  border: .1rem solid rgb(255 250 246 / 12%);
+  background: rgb(255 250 246 / 6%);
 }
 
 .title {
-  margin: 0 0 14px;
+  margin: 0 0 1.4rem;
+
+  @include text(h5);
+
   color: $color-surface;
-  font-size: 1.1rem;
 }
 
 .list {
   display: grid;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
-  color: rgba(255, 250, 246, 0.78);
-  line-height: 1.55;
+
+  @include text(p2);
+
+  color: rgb(255 250 246 / 78%);
+  gap: 1rem;
 }
 
-@media (max-width: 900px) {
+@include respond-to(tablet) {
   .grid {
     grid-template-columns: 1fr;
   }

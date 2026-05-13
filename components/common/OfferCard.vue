@@ -23,14 +23,14 @@ defineProps<{
 <style module lang="scss">
 .card {
   display: grid;
-  gap: 14px;
-  padding: 24px;
   min-height: 100%;
-  border-radius: 24px;
+  padding: 2.4rem;
+  border-radius: 2.4rem;
+  border: .1rem solid rgba($color-text, 0.08);
   background:
     radial-gradient(circle at top right, rgba($color-accent, 0.22), transparent 40%),
-    rgba(255, 252, 248, 0.94);
-  border: 1px solid rgba($color-text, 0.08);
+    rgb(255 252 248 / 94%);
+  gap: 1.4rem;
 }
 
 .meta,
@@ -40,18 +40,21 @@ defineProps<{
 }
 
 .meta {
-  color: $color-muted;
-  font-size: 0.8rem;
   text-transform: uppercase;
+
+  @include text(l4);
+
   letter-spacing: 0.16em;
+  color: $color-muted;
 }
 
 .title {
-  font-size: 1.35rem;
+  @include text(h4);
 }
 
 .text {
+  @include text(p2);
+
   color: rgba($color-text, 0.78);
-  line-height: 1.65;
 }
 </style>

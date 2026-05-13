@@ -55,6 +55,7 @@ export interface HeroContent {
   eyebrow: string;
   title: string;
   description: string;
+  description_2: string;
   bullets: string[];
   primaryAction: ActionLink;
   secondaryAction: ActionLink;

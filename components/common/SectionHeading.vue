@@ -20,29 +20,32 @@ defineProps<{
 <style module lang="scss">
 .header {
   display: grid;
-  gap: 16px;
+  gap: 1.6rem;
 }
 
 .label {
   margin: 0;
-  font-size: 0.82rem;
   text-transform: uppercase;
+
+  @include text(l3);
+
   letter-spacing: 0.18em;
 }
 
 .title {
-  max-width: 720px;
+  max-width: 72rem;
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  line-height: 0.98;
+
+  @include text(h2);
+
   letter-spacing: -0.04em;
 }
 
 .description {
-  max-width: 740px;
+  max-width: 74rem;
   margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.7;
+
+  @include text(p2);
 }
 
 .dark {
@@ -62,10 +65,10 @@ defineProps<{
 }
 
 .light .label {
-  color: rgba(255, 245, 236, 0.72);
+  color: rgb(255 245 236 / 72%);
 }
 
 .light .description {
-  color: rgba(255, 250, 246, 0.78);
+  color: rgb(255 250 246 / 78%);
 }
 </style>

@@ -1,0 +1,90 @@
+@use "../shared" as *;
+
+*,
+*:before,
+*:after {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+    width: 100%;
+    min-height: 100%;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: $base-font;
+    font-size: $base-font-size;
+    color: $body-color;
+    text-rendering: optimizelegibility;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+p,
+ul,
+ol {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+ul,
+ol {
+    padding-left: 0;
+}
+
+li {
+    list-style: none;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+    padding: 0;
+    border: 0;
+    background: none;
+    outline: none;
+    font: inherit;
+    appearance: none;
+}
+
+textarea {
+    resize: none;
+}
+
+pre,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+address {
+    font-style: normal;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}

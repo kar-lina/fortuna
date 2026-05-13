@@ -1,0 +1,31 @@
+@use "shared" as *;
+
+:root {
+    color-scheme: light;
+    scrollbar-color: $opacity-main-40 $white;
+}
+
+body {
+    background:
+        radial-gradient(circle at top, rgba($color-accent, 0.18), transparent 30%),
+        linear-gradient(180deg, $color-surface 0%, #fff6ef 100%);
+}
+
+#__nuxt {
+    background-color: $base-0;
+}
+
+.container {
+    width: $container-w;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 0 0 clamp(7.2rem, 10vw, 12rem);
+}
+
+@include respond-to(mobile) {
+    .container {
+        width: min(100%, calc(100% - 2.4rem));
+    }
+}

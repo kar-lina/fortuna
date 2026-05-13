@@ -50,31 +50,31 @@ defineProps<{
 
 <style module lang="scss">
 .footer {
-  padding: 0 0 40px;
+  padding: 0 0 4rem;
 }
 
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) auto auto;
-  gap: 22px;
-  padding: 24px 0 0;
-  border-top: 1px solid rgba($color-text, 0.08);
+  gap: 2.2rem;
+  padding: 2.4rem 0 0;
+  border-top: .1rem solid rgba($color-text, 0.08);
 }
 
 .brandWrap {
   display: grid;
-  gap: 14px;
+  gap: 1.4rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 1.2rem;
 }
 
 .logo {
-  width: 30px;
-  height: 30px;
+  width: 3rem;
+  height: 3rem;
 }
 
 .brand strong,
@@ -87,38 +87,42 @@ defineProps<{
 }
 
 .brand small {
-  color: $color-muted;
-  font-size: 0.74rem;
   text-transform: uppercase;
+
+  @include text(l4);
+
   letter-spacing: 0.16em;
+  color: $color-muted;
 }
 
 .text,
 .copy {
   margin: 0;
+
+  @include text(p2);
+
   color: rgba($color-text, 0.72);
-  line-height: 1.65;
 }
 
 .links {
   display: flex;
-  flex-wrap: wrap;
   align-content: start;
-  gap: 10px 18px;
+  flex-wrap: wrap;
+  gap: 1rem 1.8rem;
 }
 
 .link {
-  color: $color-text;
   text-decoration: none;
+  color: $color-text;
 }
 
 .meta {
   display: grid;
   justify-items: end;
-  gap: 14px;
+  gap: 1.4rem;
 }
 
-@media (max-width: 980px) {
+@include respond-to(tablet-medium) {
   .inner {
     grid-template-columns: 1fr;
   }

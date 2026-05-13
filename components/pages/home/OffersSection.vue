@@ -37,16 +37,16 @@ defineProps<{
 <style module lang="scss">
 .layout {
   display: grid;
-  gap: 28px;
+  gap: 2.8rem;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 1.8rem;
 }
 
-@media (max-width: 980px) {
+@include respond-to(tablet-medium) {
   .grid {
     grid-template-columns: 1fr;
   }

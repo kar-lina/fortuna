@@ -30,10 +30,10 @@ const isExternal = computed(() => props.action.href.startsWith("http"));
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 0 22px;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  min-height: 5rem;
+  padding: 0 2.2rem;
+  border-radius: 99.9rem;
+  border: .1rem solid transparent;
   text-decoration: none;
   font-weight: 600;
   transition:
@@ -44,7 +44,7 @@ const isExternal = computed(() => props.action.href.startsWith("http"));
 }
 
 .link:hover {
-  transform: translateY(-2px);
+  transform: translateY(-.2rem);
 }
 
 .primary {
@@ -53,24 +53,24 @@ const isExternal = computed(() => props.action.href.startsWith("http"));
 }
 
 .secondary {
-  background: rgba(255, 255, 255, 0.72);
   border-color: rgba($color-text, 0.12);
+  background: rgb(255 255 255 / 72%);
   color: $color-text;
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(1.4rem);
 }
 
 .text {
+  justify-content: flex-start;
   min-height: auto;
   padding: 0;
   border-radius: 0;
   border: 0;
-  color: $color-text;
-  justify-content: flex-start;
   font-weight: 700;
+  color: $color-text;
 }
 
 .text:hover {
-  transform: none;
   color: $color-accent-deep;
+  transform: none;
 }
 </style>

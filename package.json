@@ -21,10 +21,13 @@
     "eslint": "^9.39.4",
     "eslint-plugin-import": "^2.32.0",
     "lint-staged": "^16.4.0",
+    "postcss-html": "^1.8.1",
+    "postcss-scss": "^4.0.9",
     "sass": "^1.89.0",
     "stylelint": "^17.11.0",
     "stylelint-config-html": "^1.1.0",
     "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint-order": "^7.0.0",
     "vite-svg-loader": "^5.1.0"
   }
 }

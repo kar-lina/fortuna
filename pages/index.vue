@@ -8,7 +8,6 @@ import ContactsSection from "@/components/pages/home/ContactsSection.vue";
 import HeroSection from "@/components/pages/home/HeroSection.vue";
 import OffersSection from "@/components/pages/home/OffersSection.vue";
 import ProgramsSection from "@/components/pages/home/ProgramsSection.vue";
-import RentSection from "@/components/pages/home/RentSection.vue";
 import TeachersSection from "@/components/pages/home/TeachersSection.vue";
 import type { HomePageContent } from "@/types/home";
 // #endregion

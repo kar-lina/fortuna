@@ -33,53 +33,57 @@ defineProps<{
 <style module lang="scss">
 .card {
   display: grid;
-  gap: 14px;
-  padding: 24px;
-  border-radius: 24px;
-  border: 1px solid rgba($color-text, 0.08);
+  gap: 1.4rem;
+  padding: 2.4rem;
+  border-radius: 2.4rem;
+  border: .1rem solid rgba($color-text, 0.08);
 }
 
 .category {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 240, 0.94));
+    linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 247 240 / 94%));
 }
 
 .featured {
-  background: rgba(24, 24, 24, 0.96);
+  background: rgb(24 24 24 / 96%);
   color: $color-surface;
 }
 
 .eyebrow {
   margin: 0;
-  font-size: 0.76rem;
   text-transform: uppercase;
+
+  @include text(l4);
+
   letter-spacing: 0.16em;
   color: $color-muted;
 }
 
 .featured .eyebrow {
-  color: rgba(255, 250, 246, 0.68);
+  color: rgb(255 250 246 / 68%);
 }
 
 .title {
   margin: 0;
-  font-size: 1.35rem;
-  line-height: 1.08;
+
+  @include text(h4);
 }
 
 .description {
   margin: 0;
-  line-height: 1.65;
+
+  @include text(p2);
+
   color: rgba($color-text, 0.76);
 }
 
 .featured .description {
-  color: rgba(255, 250, 246, 0.78);
+  color: rgb(255 250 246 / 78%);
 }
 
 .list {
   display: grid;
-  gap: 10px;
+  gap: 1rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -88,14 +92,14 @@ defineProps<{
 .list li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 1rem;
   color: rgba($color-text, 0.84);
 }
 
-.list li::before {
+.list li:before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: .7rem;
+  height: .7rem;
   border-radius: 50%;
   background: $color-accent;
 }

@@ -46,97 +46,103 @@ defineProps<{
 
 <style module lang="scss">
 .header {
-  position: sticky;
+  position: fixed;
   top: 0;
   z-index: 10;
-  padding: 14px 0;
-  backdrop-filter: blur(16px);
+  width: 100%;
+  padding: 1.4rem 0;
+  backdrop-filter: blur(1.6rem);
 }
 
 .bar {
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 18px;
   align-items: center;
-  padding: 16px 20px;
-  border: 1px solid rgba($color-text, 0.08);
-  border-radius: 26px;
-  background: rgba(255, 250, 246, 0.72);
+  padding: 1.6rem 2rem;
+  border-radius: 2.6rem;
+  border: .1rem solid rgba($color-text, 0.08);
+  background: rgb(255 250 246 / 72%);
+  grid-template-columns: auto 1fr auto;
+  gap: 1.8rem;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  color: $color-text;
   text-decoration: none;
+  color: $color-text;
+  gap: 1.2rem;
 }
 
 .logo {
-  width: 32px;
-  height: 32px;
+  width: 3.2rem;
+  height: 3.2rem;
 }
 
 .brandText {
   display: grid;
-  gap: 2px;
+  gap: .2rem;
 }
 
 .brandText strong {
-  font-size: 0.96rem;
+  @include text(l2-regular);
+
   letter-spacing: 0.22em;
 }
 
 .brandText small {
-  color: $color-muted;
-  font-size: 0.74rem;
-  letter-spacing: 0.16em;
   text-transform: uppercase;
+
+  @include text(l4);
+
+  letter-spacing: 0.16em;
+  color: $color-muted;
 }
 
 .nav {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 18px;
+  flex-wrap: wrap;
+  gap: 1.8rem;
 }
 
 .navLink,
 .metaLink,
 .phone {
-  color: $color-text;
   text-decoration: none;
-  font-size: 0.94rem;
+
+  @include text(l2);
+
+  color: $color-text;
 }
 
 .navLink {
   position: relative;
-  padding-bottom: 2px;
+  padding-bottom: .2rem;
 }
 
-.navLink::after {
+.navLink:after {
   content: "";
   position: absolute;
   right: 0;
   bottom: 0;
   width: 0;
-  height: 1px;
-  background: currentColor;
+  height: .1rem;
+  background: currentcolor;
   transition: width 180ms ease;
 }
 
-.navLink:hover::after {
-  left: 0;
+.navLink:hover:after {
   right: auto;
+  left: 0;
   width: 100%;
 }
 
 .meta {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 1.4rem;
 }
 
 .metaLink {
@@ -147,7 +153,7 @@ defineProps<{
   font-weight: 700;
 }
 
-@media (max-width: 1180px) {
+@include respond-to(mobile) {
   .bar {
     grid-template-columns: 1fr;
     justify-items: center;
@@ -158,19 +164,19 @@ defineProps<{
   }
 }
 
-@media (max-width: 720px) {
+@include respond-to(mobile) {
   .bar {
-    padding: 18px 16px;
+    padding: 1.8rem 1.6rem;
   }
 
   .nav {
-    gap: 12px 16px;
+    gap: 1.2rem 1.6rem;
   }
 
   .navLink,
   .metaLink,
   .phone {
-    font-size: 0.88rem;
+    @include text(l3);
   }
 }
 </style>

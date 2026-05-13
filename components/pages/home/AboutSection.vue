@@ -36,29 +36,29 @@ defineProps<{
 <style module lang="scss">
 .layout {
   display: grid;
-  gap: 30px;
+  gap: 3rem;
 }
 
 .principles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 1.8rem;
 }
 
 .card {
   display: grid;
-  gap: 14px;
-  padding: 24px;
-  border-radius: 26px;
-  background: rgba(255, 255, 255, 0.86);
-  border: 1px solid rgba($color-text, 0.08);
+  padding: 2.4rem;
+  border-radius: 2.6rem;
+  border: .1rem solid rgba($color-text, 0.08);
+  background: rgb(255 255 255 / 86%);
+  gap: 1.4rem;
 }
 
 .index {
-  color: $color-accent-deep;
-  font-size: 0.82rem;
-  font-weight: 800;
+  @include text(l3-regular);
+
   letter-spacing: 0.18em;
+  color: $color-accent-deep;
 }
 
 .title,
@@ -67,15 +67,16 @@ defineProps<{
 }
 
 .title {
-  font-size: 1.28rem;
+  @include text(h5);
 }
 
 .text {
+  @include text(p2);
+
   color: rgba($color-text, 0.76);
-  line-height: 1.68;
 }
 
-@media (max-width: 900px) {
+@include respond-to(tablet) {
   .principles {
     grid-template-columns: 1fr;
   }

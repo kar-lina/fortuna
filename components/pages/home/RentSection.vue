@@ -43,23 +43,23 @@ defineProps<{
 <style module lang="scss">
 .card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.7fr);
-  gap: 24px;
-  padding: 30px;
-  border-radius: 34px;
+  padding: 3rem;
+  border-radius: 3.4rem;
+  border: .1rem solid rgba($color-text, 0.08);
   background:
-    linear-gradient(135deg, rgba(255, 245, 236, 0.94), rgba(255, 255, 255, 0.84));
-  border: 1px solid rgba($color-text, 0.08);
+    linear-gradient(135deg, rgb(255 245 236 / 94%), rgb(255 255 255 / 84%));
+  grid-template-columns: minmax(0, 1fr) minmax(26rem, 0.7fr);
+  gap: 2.4rem;
 }
 
 .content {
   display: grid;
-  gap: 28px;
+  gap: 2.8rem;
 }
 
 .list {
   display: grid;
-  gap: 12px;
+  gap: 1.2rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -67,29 +67,31 @@ defineProps<{
 
 .list li {
   position: relative;
-  padding-left: 20px;
+  padding-left: 2rem;
+
+  @include text(p2);
+
   color: rgba($color-text, 0.78);
-  line-height: 1.65;
 }
 
-.list li::before {
+.list li:before {
   content: "";
   position: absolute;
-  top: 10px;
+  top: 1rem;
   left: 0;
-  width: 8px;
-  height: 8px;
+  width: .8rem;
+  height: .8rem;
   border-radius: 50%;
   background: $color-accent;
 }
 
 .visual {
   position: relative;
-  min-height: 320px;
-  border-radius: 28px;
   overflow: hidden;
+  min-height: 32rem;
+  border-radius: 2.8rem;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 238, 223, 0.9));
+    linear-gradient(180deg, rgb(255 255 255 / 80%), rgb(255 238 223 / 90%));
 }
 
 .floor {
@@ -107,9 +109,9 @@ defineProps<{
   right: 14%;
   width: 32%;
   height: 58%;
-  border-radius: 999px;
-  border: 1px solid rgba($color-text, 0.08);
-  background: rgba(255, 255, 255, 0.6);
+  border-radius: 99.9rem;
+  border: .1rem solid rgba($color-text, 0.08);
+  background: rgb(255 255 255 / 60%);
 }
 
 .glow {
@@ -122,7 +124,7 @@ defineProps<{
   background: radial-gradient(circle, rgba($color-accent, 0.46), transparent 70%);
 }
 
-@media (max-width: 980px) {
+@include respond-to(tablet-medium) {
   .card {
     grid-template-columns: 1fr;
   }

@@ -4,7 +4,11 @@ export default defineNuxtConfig({
   compatibilityDate: "2026-05-04",
   devtools: { enabled: true },
   ssr: true,
-  css: ["@/assets/styles/main.scss"],
+  css: [
+    "~/assets/scss/bundle.scss",
+    "~/assets/scss/vendors.scss",
+    "~/assets/scss/default.scss"
+  ],
   modules: [],
   vite: {
     css: {
@@ -13,7 +17,7 @@ export default defineNuxtConfig({
       },
       preprocessorOptions: {
         scss: {
-          additionalData: '@use "@/assets/styles/tokens.scss" as *;'
+          additionalData: '@use "@/assets/scss/shared" as *;'
         }
       }
     },

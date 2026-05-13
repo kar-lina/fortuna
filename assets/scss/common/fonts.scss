@@ -1,0 +1,14 @@
+@use "../shared/mixins" as *;
+
+@include font("Kinetika", "Kinetika-Regular", 400);
+@include font("Kinetika", "Kinetika-Medium", 500);
+@include font("Kinetika", "Kinetika-Light", 300);
+@include font("Kinetika", "Kinetika-Bold", 700);
+@include font("SuisseIntl", "SuisseIntl-Regular", 400);
+@include font("SuisseIntl", "SuisseIntl-Bold", 700);
+@include font("RobotoMono", "RobotoMono-Regular", 400);
+@include font("RobotoMono", "RobotoMono-SemiBold", 600);
+@include font("PT-Rouble-Sans", "pt-rouble/PT-Rouble-Sans", 400);
+@include font("Stolzl", "Stolzl-Book", 400);
+@include font("Stolzl", "Stolzl-Regular", 700);
+@include font("Stolzl", "Stolzl-Bold", 500);

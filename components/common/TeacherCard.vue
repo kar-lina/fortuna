@@ -34,31 +34,32 @@ defineProps<{
 <style module lang="scss">
 .card {
   display: grid;
-  gap: 20px;
-  padding: 24px;
-  border: 1px solid rgba($color-text, 0.08);
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.86);
-  box-shadow: 0 18px 54px rgba(43, 26, 11, 0.08);
+  padding: 2.4rem;
+  border-radius: 2.8rem;
+  border: .1rem solid rgba($color-text, 0.08);
+  background: rgb(255 255 255 / 86%);
+  gap: 2rem;
+  box-shadow: 0 1.8rem 5.4rem rgb(43 26 11 / 8%);
 }
 
 .avatar {
   display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 22px;
+  width: 7.2rem;
+  height: 7.2rem;
+  border-radius: 2.2rem;
   background:
-    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.84), transparent 48%),
+    radial-gradient(circle at 30% 30%, rgb(255 255 255 / 84%), transparent 48%),
     linear-gradient(135deg, $color-accent, $color-accent-deep);
+
+  @include text(h3);
+
   color: $color-surface;
-  font-size: 1.8rem;
-  font-weight: 800;
+  place-items: center;
 }
 
 .body {
   display: grid;
-  gap: 12px;
+  gap: 1.2rem;
 }
 
 .role,
@@ -68,43 +69,49 @@ defineProps<{
 }
 
 .role {
-  color: $color-muted;
-  font-size: 0.8rem;
   text-transform: uppercase;
+
+  @include text(l4);
+
   letter-spacing: 0.16em;
+  color: $color-muted;
 }
 
 .name {
   margin: 0;
-  font-size: 1.42rem;
+
+  @include text(h4);
 }
 
 .expertise {
+  @include text(p2);
+
   color: rgba($color-text, 0.78);
-  line-height: 1.6;
 }
 
 .list {
   display: grid;
-  gap: 10px;
+  gap: 1rem;
   padding: 0;
   list-style: none;
 }
 
 .list li {
   position: relative;
-  padding-left: 18px;
+  padding-left: 1.8rem;
+
+  @include text(p3);
+
   color: rgba($color-text, 0.76);
-  line-height: 1.55;
 }
 
-.list li::before {
+.list li:before {
   content: "";
   position: absolute;
-  top: 9px;
+  top: .9rem;
   left: 0;
-  width: 7px;
-  height: 7px;
+  width: .7rem;
+  height: .7rem;
   border-radius: 50%;
   background: rgba($color-accent, 0.72);
 }

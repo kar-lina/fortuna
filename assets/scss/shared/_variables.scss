@@ -1,0 +1,33 @@
+$color-surface: #fffaf6;
+$color-text: #161616;
+$color-muted: #6d625a;
+$color-accent: #ff7a2f;
+$color-accent-deep: #d85b17;
+$color-line: rgb(22 22 22 / 8%);
+$white: #fff;
+$base-0: $color-surface;
+$base-100: #f0e7df;
+$primary-default: $color-accent;
+$body-color: $color-text;
+$opacity-main-40: rgb(22 22 22 / 40%);
+$gradient-skeleton: linear-gradient(90deg, transparent, rgb(255 255 255 / 40%), transparent);
+$font-family-base: "Kinetika", "SuisseIntl", "Arial", sans-serif;
+$base-font: $font-family-base;
+$base-font-size: 1.6rem;
+$container-w: min(128rem, calc(100% - 3.2rem));
+$aside-padding-tablet: 3.2rem;
+$aside-padding-mobile: 2.4rem;
+$anchor-offset: 2rem;
+$header-h: 8rem;
+$header-h-tablet: 7.2rem;
+$pdf-width: 210rem;
+$pdf-height: 297rem;
+$pdf-diff: 1;
+$breakpoints: (
+    mobile: 0,
+    tablet: 72.02rem,
+    tablet-medium: 90.02rem,
+    laptop: 98.02rem,
+    desktop: 112.02rem,
+    ultra: 128.02rem,
+);

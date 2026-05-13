@@ -52,32 +52,32 @@ defineProps<{
 <style module lang="scss">
 .layout {
   display: grid;
-  gap: 28px;
+  gap: 2.8rem;
 }
 
 .categories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 1.8rem;
 }
 
 .featuredBlock {
   display: grid;
-  gap: 22px;
-  padding: 28px;
-  border-radius: 32px;
+  gap: 2.2rem;
+  padding: 2.8rem;
+  border-radius: 3.2rem;
   background:
     radial-gradient(circle at top right, rgba($color-accent, 0.18), transparent 28%),
-    rgba(22, 22, 22, 0.98);
+    rgb(22 22 22 / 98%);
 }
 
 .featuredGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 1.8rem;
 }
 
-@media (max-width: 980px) {
+@include respond-to(tablet-medium) {
   .categories,
   .featuredGrid {
     grid-template-columns: 1fr;

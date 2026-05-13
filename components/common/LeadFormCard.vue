@@ -40,67 +40,73 @@ defineProps<{
 <style module lang="scss">
 .card {
   display: grid;
-  gap: 16px;
-  padding: 28px;
-  border: 1px solid rgba($color-text, 0.08);
-  border-radius: 28px;
-  background: rgba(255, 252, 248, 0.92);
-  box-shadow: 0 28px 90px rgba(43, 26, 11, 0.12);
+  padding: 2.8rem;
+  border-radius: 2.8rem;
+  border: .1rem solid rgba($color-text, 0.08);
+  background: rgb(255 252 248 / 92%);
+  gap: 1.6rem;
+  box-shadow: 0 2.8rem 9rem rgb(43 26 11 / 12%);
 }
 
 .compact {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgb(255 255 255 / 96%);
 }
 
 .badge {
   margin: 0;
-  color: $color-muted;
-  font-size: 0.78rem;
   text-transform: uppercase;
+
+  @include text(l4);
+
   letter-spacing: 0.16em;
+  color: $color-muted;
 }
 
 .title {
   margin: 0;
-  font-size: 1.65rem;
-  line-height: 1.08;
+
+  @include text(h3);
 }
 
 .description {
   margin: 0;
+
+  @include text(p2);
+
   color: rgba($color-text, 0.76);
-  line-height: 1.65;
 }
 
 .field {
   display: grid;
-  gap: 8px;
+  gap: .8rem;
 }
 
 .label {
-  font-size: 0.92rem;
+  @include text(l3);
+
   color: rgba($color-text, 0.78);
 }
 
 .input {
-  min-height: 52px;
-  padding: 0 16px;
-  border: 1px solid rgba($color-text, 0.1);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.9);
-  color: $color-text;
+  min-height: 5.2rem;
+  padding: 0 1.6rem;
+  border-radius: 1.6rem;
+  border: .1rem solid rgba($color-text, 0.1);
+  background: rgb(255 255 255 / 90%);
   outline: none;
+  color: $color-text;
 }
 
 .input:focus {
   border-color: rgba($color-accent, 0.42);
-  box-shadow: 0 0 0 4px rgba($color-accent, 0.12);
+  box-shadow: 0 0 0 .4rem rgba($color-accent, 0.12);
 }
 
 .disclaimer {
   margin: 0;
+
+  @include text(p3);
+
   color: rgba($color-text, 0.62);
-  font-size: 0.82rem;
-  line-height: 1.55;
 }
 </style>

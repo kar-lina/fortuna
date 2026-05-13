@@ -31,41 +31,41 @@ defineProps<{
 .list {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 1rem;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 4.2rem;
+  height: 4.2rem;
   border-radius: 50%;
-  border: 1px solid rgba($color-text, 0.12);
-  background: rgba(255, 255, 255, 0.68);
-  color: $color-text;
+  border: .1rem solid rgba($color-text, 0.12);
+  background: rgb(255 255 255 / 68%);
   text-decoration: none;
-  backdrop-filter: blur(14px);
+  color: $color-text;
   transition:
     transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease;
+  backdrop-filter: blur(1.4rem);
 }
 
 .link:hover {
-  transform: translateY(-2px);
   border-color: rgba($color-accent, 0.42);
+  transform: translateY(-.2rem);
 }
 
 .short {
-  font-size: 0.72rem;
-  font-weight: 800;
+  @include text(l4-regular);
+
   letter-spacing: 0.08em;
 }
 
 .inverted {
-  border-color: rgba(255, 250, 246, 0.16);
-  background: rgba(255, 250, 246, 0.08);
+  border-color: rgb(255 250 246 / 16%);
+  background: rgb(255 250 246 / 8%);
   color: $color-surface;
 }
 </style>
