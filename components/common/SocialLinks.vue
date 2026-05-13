@@ -42,7 +42,7 @@ defineProps<{
   height: 4.2rem;
   border-radius: 50%;
   border: .1rem solid rgba($color-text, 0.12);
-  background: rgb(255 255 255 / 68%);
+  background: rgba($color-accent, 0.6);
   text-decoration: none;
   color: $color-text;
   transition:

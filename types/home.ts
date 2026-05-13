@@ -51,12 +51,19 @@ export interface FormContent {
   disclaimer: string;
 }
 
+export interface HeroSlideItem {
+  id: string;
+  imageSrc: string;
+  title: string;
+  text: string;
+}
+
 export interface HeroContent {
   eyebrow: string;
   title: string;
   description: string;
   description_2: string;
-  bullets: string[];
+  slides: HeroSlideItem[];
   primaryAction: ActionLink;
   secondaryAction: ActionLink;
   stats: StatItem[];
@@ -78,10 +85,35 @@ export interface AboutContent {
   principles: PrincipleItem[];
 }
 
+export interface FirstVisitContent {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  steps: PrincipleItem[];
+}
+
+export interface ClubLifeItem {
+  id: string;
+  imageSrc: string;
+  title: string;
+  caption: string;
+}
+
+export interface ClubLifeContent {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  items: ClubLifeItem[];
+  cta: ActionLink;
+}
+
 export interface ProgramCategory {
   title: string;
   caption: string;
   accent: string;
+  imageSrc: string;
   directions: string[];
 }
 
@@ -89,6 +121,7 @@ export interface FeaturedProgram {
   title: string;
   description: string;
   note: string;
+  imageSrc: string;
 }
 
 export interface ProgramsContent {
@@ -177,8 +210,10 @@ export interface HomePageContent {
   header: HeaderContent;
   hero: HeroContent;
   about: AboutContent;
+  firstVisit: FirstVisitContent;
   programs: ProgramsContent;
   teachers: TeachersContent;
+  clubLife: ClubLifeContent;
   offers: OffersContent;
   rent: RentContent;
   contacts: ContactsContent;

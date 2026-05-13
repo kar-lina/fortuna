@@ -112,7 +112,7 @@ defineProps<{
 
   @include text(l2);
 
-  color: $color-text;
+  color: $color-accent-dark;
 }
 
 .navLink {

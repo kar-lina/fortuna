@@ -27,7 +27,7 @@ defineProps<{
   margin: 0;
   text-transform: uppercase;
 
-  @include text(l3);
+  @include text(l2);
 
   letter-spacing: 0.18em;
 }
@@ -36,7 +36,7 @@ defineProps<{
   max-width: 72rem;
   margin: 0;
 
-  @include text(h2);
+  @include text(h1);
 
   letter-spacing: -0.04em;
 }
@@ -45,7 +45,7 @@ defineProps<{
   max-width: 74rem;
   margin: 0;
 
-  @include text(p2);
+  @include text(p1);
 }
 
 .dark {

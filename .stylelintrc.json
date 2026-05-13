@@ -54,6 +54,12 @@
         "selector-no-vendor-prefix": true,
         "media-feature-range-notation": "prefix",
         "selector-pseudo-element-colon-notation": "single",
+        "selector-pseudo-class-no-unknown": [
+            true,
+            {
+                "ignorePseudoClasses": ["deep", "global", "slotted"]
+            }
+        ],
         "scss/at-if-no-null": null,
         "function-no-unknown": [
             true,

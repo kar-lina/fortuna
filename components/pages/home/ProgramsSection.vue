@@ -1,9 +1,11 @@
 <script setup lang="ts">
 // #region Imports
+// Types
+import type { ProgramsContent } from "@/types/home";
+// Components
 import ActionLink from "@/components/common/ActionLink.vue";
 import ProgramCard from "@/components/common/ProgramCard.vue";
 import SectionHeading from "@/components/common/SectionHeading.vue";
-import type { ProgramsContent } from "@/types/home";
 // #endregion
 
 // #region Props
@@ -77,7 +79,7 @@ defineProps<{
   gap: 1.8rem;
 }
 
-@include respond-to(tablet-medium) {
+@include respond-to(tablet) {
   .categories,
   .featuredGrid {
     grid-template-columns: 1fr;

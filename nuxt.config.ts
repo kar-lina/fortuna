@@ -5,6 +5,9 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   ssr: true,
   css: [
+    "swiper/css",
+    "swiper/css/navigation",
+    "swiper/css/pagination",
     "~/assets/scss/bundle.scss",
     "~/assets/scss/vendors.scss",
     "~/assets/scss/default.scss"

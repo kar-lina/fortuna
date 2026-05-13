@@ -100,7 +100,7 @@ defineProps<{
   position: relative;
   padding-left: 1.8rem;
 
-  @include text(p3);
+  @include text(p2);
 
   color: rgba($color-text, 0.76);
 }

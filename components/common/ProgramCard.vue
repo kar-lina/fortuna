@@ -4,56 +4,119 @@ import type { FeaturedProgram, ProgramCategory } from "@/types/home";
 // #endregion
 
 // #region Props
-defineProps<{
+const props = defineProps<{
   content: ProgramCategory | FeaturedProgram;
   variant: "category" | "featured";
 }>();
+// #endregion
+
+// #region Computed
+const category = computed(() =>
+  props.variant === "category" ? (props.content as ProgramCategory) : null
+);
+
+const featured = computed(() =>
+  props.variant === "featured" ? (props.content as FeaturedProgram) : null
+);
 // #endregion
 </script>
 
 <template>
   <article :class="[$style.card, variant === 'featured' ? $style.featured : $style.category]">
-    <template v-if="variant === 'category'">
-      <p :class="$style.eyebrow">{{ (content as ProgramCategory).caption }}</p>
-      <h3 :class="$style.title">{{ content.title }}</h3>
-      <p :class="$style.description">{{ (content as ProgramCategory).accent }}</p>
-      <ul :class="$style.list">
-        <li v-for="item in (content as ProgramCategory).directions" :key="item">{{ item }}</li>
-      </ul>
+    <template v-if="category">
+      <div :class="$style.imageWrap">
+        <img
+          :src="category.imageSrc"
+          :alt="category.title"
+          :class="$style.image"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <div :class="$style.categoryBody">
+        <p :class="$style.eyebrow">{{ category.caption }}</p>
+        <h3 :class="$style.title">{{ category.title }}</h3>
+        <p :class="$style.description">{{ category.accent }}</p>
+        <ul :class="$style.list">
+          <li v-for="item in category.directions" :key="item">{{ item }}</li>
+        </ul>
+      </div>
     </template>
 
-    <template v-else>
-      <p :class="$style.eyebrow">{{ (content as FeaturedProgram).note }}</p>
-      <h3 :class="$style.title">{{ content.title }}</h3>
-      <p :class="$style.description">{{ (content as FeaturedProgram).description }}</p>
+    <template v-else-if="featured">
+      <div :class="$style.imageWrap">
+        <img
+          :src="featured.imageSrc"
+          :alt="featured.title"
+          :class="$style.image"
+          width="800"
+          height="500"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+      <div :class="$style.featuredBody">
+        <p :class="$style.eyebrow">{{ featured.note }}</p>
+        <h3 :class="$style.title">{{ featured.title }}</h3>
+        <p :class="$style.description">{{ featured.description }}</p>
+      </div>
     </template>
   </article>
 </template>
 
 <style module lang="scss">
 .card {
+  overflow: hidden;
   display: grid;
-  gap: 1.4rem;
-  padding: 2.4rem;
   border-radius: 2.4rem;
   border: .1rem solid rgba($color-text, 0.08);
 }
 
 .category {
+  gap: 0;
+  padding: 0;
   background:
     linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 247 240 / 94%));
 }
 
 .featured {
+  gap: 0;
+  padding: 0;
   background: rgb(24 24 24 / 96%);
   color: $color-surface;
+}
+
+.imageWrap {
+  position: relative;
+  height: 25rem;
+  background: rgba($color-text, 0.06);
+}
+
+.featured .imageWrap {
+  background: rgb(255 255 255 / 8%);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.categoryBody,
+.featuredBody {
+  display: grid;
+  gap: 1.4rem;
+  padding: 2.4rem;
 }
 
 .eyebrow {
   margin: 0;
   text-transform: uppercase;
 
-  @include text(l4);
+  @include text(l3);
 
   letter-spacing: 0.16em;
   color: $color-muted;
@@ -66,7 +129,7 @@ defineProps<{
 .title {
   margin: 0;
 
-  @include text(h4);
+  @include text(h3);
 }
 
 .description {
@@ -94,10 +157,13 @@ defineProps<{
   align-items: center;
   gap: 1rem;
   color: rgba($color-text, 0.84);
+
+  @include text(p2);
 }
 
 .list li:before {
   content: "";
+  flex-shrink: 0;
   width: .7rem;
   height: .7rem;
   border-radius: 50%;

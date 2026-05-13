@@ -51,11 +51,11 @@ defineProps<{
   border-radius: 2.6rem;
   border: .1rem solid rgba($color-text, 0.08);
   background: rgb(255 255 255 / 86%);
-  gap: 1.4rem;
+  gap: 2rem;
 }
 
 .index {
-  @include text(l3-regular);
+  @include text(l2-regular);
 
   letter-spacing: 0.18em;
   color: $color-accent-deep;
@@ -67,7 +67,7 @@ defineProps<{
 }
 
 .title {
-  @include text(h5);
+  @include text(h3);
 }
 
 .text {
