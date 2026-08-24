@@ -5,7 +5,7 @@ export interface ActionLink {
 }
 
 export interface SocialLink {
-  label: string;
+  label: 'telegram' | 'vk';
   shortLabel: string;
   href: string;
 }
@@ -69,6 +69,15 @@ export interface HeroContent {
   stats: StatItem[];
   visualCards: ContentCard[];
   form: FormContent;
+}
+
+export interface RecruitmentContent {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  details: string[];
+  action: ActionLink;
 }
 
 export interface PrincipleItem {
@@ -209,6 +218,7 @@ export interface HomePageContent {
   };
   header: HeaderContent;
   hero: HeroContent;
+  recruitment: RecruitmentContent;
   about: AboutContent;
   firstVisit: FirstVisitContent;
   programs: ProgramsContent;

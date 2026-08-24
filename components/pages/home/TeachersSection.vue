@@ -51,4 +51,10 @@ defineProps<{
     grid-template-columns: 1fr;
   }
 }
+
+@include respond-to(mobile) {
+  .layout {
+    gap: 2rem;
+  }
+}
 </style>

@@ -57,4 +57,19 @@ defineProps<{
 
   color: rgba($color-text, 0.78);
 }
+
+@include respond-to(mobile) {
+  .card {
+    padding: 2rem;
+    border-radius: 2rem;
+  }
+
+  .title {
+    @include text(h5);
+  }
+
+  .text {
+    @include text(p3);
+  }
+}
 </style>

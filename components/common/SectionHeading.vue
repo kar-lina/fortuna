@@ -71,4 +71,36 @@ defineProps<{
 .light .description {
   color: rgb(255 250 246 / 78%);
 }
+
+@include respond-to(tablet-medium) {
+  .title {
+    max-width: 64rem;
+
+    @include text(h2);
+  }
+
+  .description {
+    @include text(p2);
+  }
+}
+
+@include respond-to(mobile) {
+  .header {
+    gap: 1.2rem;
+  }
+
+  .label {
+    @include text(l4);
+
+    letter-spacing: 0.14em;
+  }
+
+  .title {
+    @include text(h3);
+  }
+
+  .description {
+    @include text(p3);
+  }
+}
 </style>

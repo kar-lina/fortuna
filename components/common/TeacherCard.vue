@@ -115,4 +115,26 @@ defineProps<{
   border-radius: 50%;
   background: rgba($color-accent, 0.72);
 }
+
+@include respond-to(mobile) {
+  .card {
+    padding: 2rem;
+    border-radius: 2.2rem;
+  }
+
+  .avatar {
+    width: 6.4rem;
+    height: 6.4rem;
+    border-radius: 1.8rem;
+  }
+
+  .name {
+    @include text(h5);
+  }
+
+  .expertise,
+  .list li {
+    @include text(p3);
+  }
+}
 </style>

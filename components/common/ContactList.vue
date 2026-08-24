@@ -57,7 +57,22 @@ defineProps<{
 
 @include respond-to(tablet) {
   .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include respond-to(mobile) {
+  .grid {
     grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 1.8rem;
+    border-radius: 2rem;
+  }
+
+  .list {
+    @include text(p3);
   }
 }
 </style>

@@ -78,7 +78,27 @@ defineProps<{
 
 @include respond-to(tablet) {
   .principles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include respond-to(mobile) {
+  .principles {
     grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 2rem;
+    border-radius: 2.2rem;
+    gap: 1.4rem;
+  }
+
+  .title {
+    @include text(h4);
+  }
+
+  .text {
+    @include text(p3);
   }
 }
 </style>

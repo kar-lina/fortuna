@@ -86,5 +86,18 @@ defineProps<{
   .steps {
     grid-template-columns: 1fr;
   }
+
+  .card {
+    padding: 2rem;
+    border-radius: 2.2rem;
+  }
+
+  .title {
+    @include text(h4);
+  }
+
+  .text {
+    @include text(p3);
+  }
 }
 </style>

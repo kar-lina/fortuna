@@ -169,4 +169,35 @@ const featured = computed(() =>
   border-radius: 50%;
   background: $color-accent;
 }
+
+@include respond-to(mobile) {
+  .card {
+    border-radius: 2rem;
+  }
+
+  .imageWrap {
+    height: 20rem;
+  }
+
+  .categoryBody,
+  .featuredBody {
+    padding: 2rem;
+    gap: 1.2rem;
+  }
+
+  .eyebrow {
+    @include text(l4);
+
+    letter-spacing: 0.12em;
+  }
+
+  .title {
+    @include text(h4);
+  }
+
+  .description,
+  .list li {
+    @include text(p3);
+  }
+}
 </style>

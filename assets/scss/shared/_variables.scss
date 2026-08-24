@@ -1,7 +1,7 @@
 $color-surface: #fffaf6;
 $color-text: #161616;
 $color-muted: #5a6d6d;
-$color-accent: #2ffff5;
+$color-accent: #18817c;
 $color-accent-deep: #05a29d;
 $color-accent-dark: #024f4c;
 $color-line: rgb(22 22 22 / 8%);
@@ -26,9 +26,9 @@ $pdf-height: 297rem;
 $pdf-diff: 1;
 $breakpoints: (
     mobile: 0,
-    tablet: 72.02rem,
-    tablet-medium: 90.02rem,
-    laptop: 98.02rem,
-    desktop: 112.02rem,
-    ultra: 128.02rem,
+    tablet: 720px,
+    tablet-medium: 900px,
+    laptop: 980px,
+    desktop: 1120px,
+    ultra: 1280px,
 );

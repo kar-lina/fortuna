@@ -71,11 +71,12 @@ onMounted(() => {
         </Swiper>
       </div>
 
-      <div :class="['container', $style.heroText]">
-        <p :class="$style.eyebrow">{{ content.eyebrow }}</p>
-        <p :class="$style.title"  v-html="content.description"/>
-        <p :class="$style.description"  v-html="content.description_2"/>
-      </div>
+    </div>
+
+    <div :class="['container', $style.heroText]">
+      <p :class="$style.eyebrow">{{ content.eyebrow }}</p>
+      <h1 :class="$style.title" v-html="content.description" />
+      <p :class="$style.description" v-html="content.description_2" />
     </div>
 
     <HeroBody
@@ -97,7 +98,8 @@ onMounted(() => {
   position: relative;
   overflow: hidden;
   width: 100vw;
-  height: 100vh;
+  height: 100svh;
+  min-height: 64rem;
 }
 
 .sliderViewport {
@@ -107,12 +109,15 @@ onMounted(() => {
 
 .heroSwiper {
   position: absolute;
-  inset: 0;
+  overflow: hidden;
   width: 100%;
+  max-width: 100vw;
   height: 100%;
+  inset: 0;
 
   :global(.swiper-slide) {
     position: relative;
+    max-width: 100vw;
     height: 100%;
   }
 
@@ -180,49 +185,65 @@ onMounted(() => {
 }
 
 .heroText {
-    position: absolute;
-    top: 10.6rem;
-    left: 9.6rem;
-    z-index: 3;
-    max-width: 45rem;
-    padding: 3.2rem;
-    border-radius: 3.2rem;
-    text-align: left;
-    backdrop-filter: blur(10rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(26rem, .85fr);
+  margin-top: 3.2rem;
+  padding: clamp(2.4rem, 4vw, 4.8rem);
+  border-radius: 3.6rem;
+  border: .1rem solid rgba($color-text, .08);
+  background:
+    radial-gradient(circle at 100% 0, rgba($color-accent, .2), transparent 35%),
+    rgb(255 252 248 / 88%);
+  gap: 1.6rem 5.6rem;
 }
 
 .eyebrow {
+  grid-column: 1 / -1;
   margin: 0;
   text-transform: uppercase;
 
   @include text(l3);
 
   letter-spacing: 0.18em;
-  color: $primary-default;
+  color: $color-muted;
 }
 
 .title {
-  margin: 2.88rem 0 0;
+  margin: 0;
 
   @include text(h3);
 
-  letter-spacing: -0.055em;
-  color:  #fff;
+  color: $color-text;
 }
 
 .description {
-  margin: 2.6rem 0 0;
+  align-self: end;
+  margin: 0;
 
   @include text(p1);
 
-  color: rgba($color-text, 0.78);
-  color:  #fff;
+  color: rgba($color-text, .76);
+}
+
+@include respond-to(tablet-medium) {
+  .imageWrapper {
+    height: calc(100vh - 8rem);
+  }
+
+  .heroText {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
 }
 
 @include respond-to(mobile) {
   .hero {
-    padding-top: 1.8rem;
     padding-bottom: 7.2rem;
+  }
+
+  .imageWrapper {
+    height: auto;
+    min-height: calc(100vh - 6.4rem);
   }
 
   .heroSwiper :global(.swiper-pagination) {
@@ -249,8 +270,26 @@ onMounted(() => {
   }
 
   .heroText {
-    margin: 2.4rem 1.6rem;
-    padding: 2rem;
+    margin-top: 1.6rem;
+    padding: 2.4rem;
+    border-radius: 2.2rem;
+    gap: 1.2rem;
+  }
+
+  .eyebrow {
+    @include text(l4);
+  }
+
+  .title {
+    margin-top: 1.8rem;
+
+    @include text(h4);
+  }
+
+  .description {
+    margin-top: 1.6rem;
+
+    @include text(p3);
   }
 }
 </style>

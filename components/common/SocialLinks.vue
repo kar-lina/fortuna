@@ -1,6 +1,9 @@
 <script setup lang="ts">
 // #region Imports
 import type { SocialLink } from "@/types/home";
+// Components
+const Telegram  = defineAsyncComponent(() => import("@/assets/icons/telegram.svg"));
+const VK  = defineAsyncComponent(() => import("@/assets/icons/vk.svg"));
 // #endregion
 
 // #region Props
@@ -8,6 +11,12 @@ defineProps<{
   items: SocialLink[];
   inverted?: boolean;
 }>();
+// #endregion
+// #region Constants
+const ICON_DIC: Record<'telegram' | 'vk', Component> = {
+  'telegram': Telegram,             
+  'vk': VK,             
+}
 // #endregion
 </script>
 
@@ -22,7 +31,7 @@ defineProps<{
       rel="noreferrer"
       :aria-label="item.label"
     >
-      <span :class="$style.short">{{ item.shortLabel }}</span>
+      <component :is="ICON_DIC[item.label] ?? ICON_DIC[item.label]" :class="$style.icon"/>
     </a>
   </div>
 </template>
@@ -42,7 +51,7 @@ defineProps<{
   height: 4.2rem;
   border-radius: 50%;
   border: .1rem solid rgba($color-text, 0.12);
-  background: rgba($color-accent, 0.6);
+  background: #fff;
   text-decoration: none;
   color: $color-text;
   transition:
@@ -57,10 +66,11 @@ defineProps<{
   transform: translateY(-.2rem);
 }
 
-.short {
-  @include text(l4-regular);
-
-  letter-spacing: 0.08em;
+.icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: #fff;
+  fill: $color-accent;
 }
 
 .inverted {

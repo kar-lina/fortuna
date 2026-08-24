@@ -109,4 +109,25 @@ defineProps<{
 
   color: rgba($color-text, 0.62);
 }
+
+@include respond-to(mobile) {
+  .card {
+    padding: 2rem;
+    border-radius: 2.2rem;
+  }
+
+  .title {
+    @include text(h4);
+  }
+
+  .description,
+  .disclaimer {
+    @include text(p3);
+  }
+
+  .input {
+    min-height: 4.8rem;
+    border-radius: 1.4rem;
+  }
+}
 </style>

@@ -48,6 +48,12 @@ defineProps<{
 
 @include respond-to(tablet-medium) {
   .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include respond-to(mobile) {
+  .grid {
     grid-template-columns: 1fr;
   }
 }

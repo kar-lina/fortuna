@@ -150,7 +150,23 @@ defineProps<{
 
 @include respond-to(mobile) {
   .shell {
-    padding: 2.2rem;
+    padding: 1.6rem;
+    border-radius: 2.4rem;
+    gap: 2rem;
+  }
+
+  .mapCard {
+    padding: 1.6rem;
+    border-radius: 2rem;
+  }
+
+  .mapVisual {
+    min-height: 20rem;
+    border-radius: 1.8rem;
+  }
+
+  .mapText {
+    @include text(p3);
   }
 }
 </style>

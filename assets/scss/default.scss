@@ -11,6 +11,10 @@ body {
         linear-gradient(180deg, $color-surface 0%, #fff6ef 100%);
 }
 
+body.is-menu-open {
+    overflow: hidden;
+}
+
 #__nuxt {
     background-color: $base-0;
 }
@@ -28,4 +32,21 @@ body {
     .container {
         width: min(100%, calc(100% - 2.4rem));
     }
+
+    .section {
+        padding-bottom: 7.2rem;
+    }
+}
+
+.menu-panel-enter-active,
+.menu-panel-leave-active {
+    transition:
+        opacity 240ms ease,
+        transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.menu-panel-enter-from,
+.menu-panel-leave-to {
+    opacity: 0;
+    transform: translateX(100%);
 }

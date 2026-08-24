@@ -82,7 +82,19 @@ defineProps<{
 @include respond-to(tablet) {
   .categories,
   .featuredGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include respond-to(mobile) {
+  .categories,
+  .featuredGrid {
     grid-template-columns: 1fr;
+  }
+
+  .featuredBlock {
+    padding: 1.6rem;
+    border-radius: 2.4rem;
   }
 }
 </style>

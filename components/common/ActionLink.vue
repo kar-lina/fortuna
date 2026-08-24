@@ -73,4 +73,19 @@ const isExternal = computed(() => props.action.href.startsWith("http"));
   color: $color-accent-deep;
   transform: none;
 }
+
+@include respond-to(mobile) {
+  .link {
+    width: 100%;
+    min-height: 4.8rem;
+    padding: 0 1.8rem;
+    text-align: center;
+
+    @include text(l3-regular);
+  }
+
+  .text {
+    width: auto;
+  }
+}
 </style>

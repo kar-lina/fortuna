@@ -96,8 +96,8 @@ defineProps<{
 .orbit {
   position: absolute;
   top: -6.4rem;
-  right: -6.4rem;
-  width: 352rem;
+  right: 0;
+  width: 35.2rem;
   height: 35.2rem;
   border-radius: 50%;
   border: .1rem solid rgba($color-accent, 0.24);
@@ -122,6 +122,7 @@ defineProps<{
   background:
     linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 244 235 / 84%));
   gap: 2rem;
+
 }
 
 .visualCard:nth-child(2) {
@@ -147,19 +148,70 @@ defineProps<{
   color: rgba($color-text, 0.72);
 }
 
+@include respond-to(tablet-medium) {
+  .stats,
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    gap: 1.8rem;
+  }
+
+  .cards {
+    padding-top: 4rem;
+  }
+
+  .visualCard:nth-child(3) {
+    transform: none;
+  }
+}
+
 @include respond-to(mobile) {
   .stats,
   .cards {
     grid-template-columns: 1fr;
   }
 
-.visual {
+  .actions {
+    align-items: stretch;
+    margin-top: 3.2rem;
+    gap: 1.2rem;
+  }
+
+  .stats {
+    gap: 1.4rem;
+    margin-top: 4rem;
+  }
+
+  .statCard {
+    padding: 2rem;
+    border-radius: 2.2rem;
+    gap: 1rem;
+  }
+
+  .cards {
+    gap: 1.4rem;
+    padding-top: 4rem;
+  }
+
+  .visual {
     max-width: 76rem;
   }
 
   .visualCard:nth-child(2),
   .visualCard:nth-child(3) {
     transform: none;
+  }
+
+  .visualCard {
+    border-radius: 2rem;
+    gap: 1.2rem;
+  }
+
+  .visualCard h2,
+  .statCard strong {
+    @include text(h4);
   }
 
   .root {

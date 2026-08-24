@@ -135,4 +135,18 @@ defineProps<{
     grid-template-columns: 1fr;
   }
 }
+
+@include respond-to(mobile) {
+  .caption {
+    padding: 1.6rem;
+  }
+
+  .cardTitle {
+    @include text(h4);
+  }
+
+  .cardText {
+    @include text(p3);
+  }
+}
 </style>

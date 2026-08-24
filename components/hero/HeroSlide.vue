@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <div :class="$style.root">
+  <div :class="$style.HeroSlide">
     <img
       :src="slide.imageSrc"
       :alt="slide.title"
@@ -19,14 +19,16 @@ defineProps<{
     >
     <div :class="$style.overlay" aria-hidden="true" />
     <div :class="$style.caption">
-      <p :class="$style.title">{{ slide.title }}</p>
-      <p :class="$style.text">{{ slide.text }}</p>
+      <div class="container">
+        <p :class="$style.title">{{ slide.title }}</p>
+        <p :class="$style.text">{{ slide.text }}</p>
+      </div>
     </div>
   </div>
 </template>
 
 <style module lang="scss">
-.root {
+.HeroSlide {
   position: relative;
   display: block;
   width: 100%;
@@ -57,44 +59,51 @@ defineProps<{
 .caption {
   position: absolute;
   bottom: 0;
-  left: 0;
-
-  // left: 4.8rem;
   z-index: 1;
   width: 100%;
-  margin: 0 auto;
-  padding: 2.4rem 20rem 8rem;
-
-  // border-radius: 2.4rem;
+  padding: 0 2.4rem 4.8rem;
   background: linear-gradient(180deg, transparent 35%, rgb(12 10 8 / 78%) 100%);
-  text-align: center;
-
-  // backdrop-filter: blur(1.2rem);
 }
 
 .title {
-  margin: 0;
+  margin-bottom: 4rem;
   letter-spacing: -0.02em;
   color: #fff;
 
-  @include text(h4);
+  @include text(h2);
 }
 
 .text {
   margin: 1.2rem 0 0;
 
-  @include text(p1);
+  @include text(h4);
 
   color: rgb(255 255 255 / 88%);
 }
 
+@include respond-to(tablet-medium) {
+  .caption {
+    padding: 2.4rem 2.4rem 7.2rem;
+  }
+}
+
 @include respond-to(mobile) {
   .caption {
-    right: 1.6rem;
-    bottom: 8.8rem;
-    left: 1.6rem;
+    right: 0;
+    bottom: 0;
+    left: 0;
     max-width: none;
-    padding: 1.6rem 1.8rem;
+    padding: 2rem .8rem 5.6rem;
+  }
+
+  .title {
+    @include text(h5);
+
+    margin-bottom: 1.2rem;
+  }
+
+  .text {
+    @include text(p3);
   }
 }
 </style>
