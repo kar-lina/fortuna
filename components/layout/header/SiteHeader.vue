@@ -390,10 +390,6 @@ onBeforeUnmount(() => {
 }
 
 @include respond-to(mobile) {
-  .header {
-    padding: 1rem 0;
-  }
-
   .headerCompact .bar {
     padding: .8rem 1.2rem;
   }
@@ -411,11 +407,6 @@ onBeforeUnmount(() => {
   .brand {
     min-width: 0;
     gap: .8rem;
-  }
-
-  .logo {
-    width: 2.8rem;
-    height: 2.8rem;
   }
 
   .brandText {
