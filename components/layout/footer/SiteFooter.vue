@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // #region Imports
-import StudioMark from "@/assets/icons/studio-mark.svg";
+import StudioMark from "@/assets/icons/logo.svg";
 import SocialLinks from "@/components/common/SocialLinks.vue";
 import type { FooterContent } from "@/types/home";
 // #endregion
@@ -13,17 +13,14 @@ defineProps<{
 </script>
 
 <template>
-  <footer :class="$style.footer">
+  <footer :class="[$style.SiteFooter, $style.footer]">
     <div class="container">
       <div :class="$style.inner">
         <div :class="$style.brandWrap">
-          <div :class="$style.brand">
-            <StudioMark :class="$style.logo" />
-            <span>
-              <strong>{{ content.brand.title }}</strong>
-              <small>{{ content.brand.subtitle }}</small>
-            </span>
-          </div>
+          <a href="#" :class="$style.brand" aria-label="Fortuna — на главную">
+            <StudioMark :class="$style.logo" aria-hidden="true" />
+            <span :class="$style.brandSubtitle">Танцевальная студия</span>
+          </a>
 
           <p :class="$style.text">{{ content.text }}</p>
         </div>
@@ -40,74 +37,88 @@ defineProps<{
         </nav>
 
         <div :class="$style.meta">
-          <SocialLinks :items="content.socials" inverted />
-          <p :class="$style.copy">{{ content.copyright }}</p>
+          <SocialLinks :items="content.socials" />
         </div>
+        <section :class="$style.legal" aria-label="Реквизиты исполнителя">
+          <p :class="$style.legalHeading">Реквизиты исполнителя</p>
+          <div :class="$style.legalDetails">
+            <span>{{ content.legal.name }}</span>
+            <span>ИНН {{ content.legal.inn }}</span>
+            <span>ОГРНИП {{ content.legal.ogrnip }}</span>
+            <span>Email: {{ content.legal.email }}</span>
+          </div>
+        </section>
+        <p :class="$style.copy">{{ content.copyright }}</p>
       </div>
     </div>
   </footer>
 </template>
 
 <style module lang="scss">
+.SiteFooter {
+  --component-root: 1;
+}
+
 .footer {
   padding: 0 0 4rem;
 }
 
 .inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) auto auto;
-  gap: 2.2rem;
-  padding: 2.4rem 0 0;
+  grid-template-columns: minmax(20rem, 1fr) minmax(0, 2fr) auto;
+  grid-template-areas: "brand nav social"
+    "legal legal copy";
+  align-items: start;
+  gap: 2.8rem 3.2rem;
+  padding: 3.2rem 0 0;
   border-top: .1rem solid rgba($color-text, 0.08);
 }
 
 .brandWrap {
+  grid-area: brand;
   display: grid;
+  justify-items: start;
   gap: 1.4rem;
 }
 
 .brand {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1.2rem;
+  width: 15rem;
+  gap: .2rem;
+  text-decoration: none;
 }
 
 .logo {
-  width: 3rem;
-  height: 3rem;
-}
-
-.brand strong,
-.brand small {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
-.brand strong {
-  letter-spacing: 0.18em;
-}
-
-.brand small {
+.brandSubtitle {
   text-transform: uppercase;
-
-  @include text(l4);
-
-  letter-spacing: 0.16em;
-  color: $color-muted;
+  white-space: nowrap;
+  font-size: .8rem;
+  line-height: 1;
+  letter-spacing: .14em;
+  color: $color-accent-dark;
 }
 
 .text,
 .copy {
   margin: 0;
-
-  @include text(p2);
-
+  font-size: 1.4rem;
+  line-height: 1.5;
   color: rgba($color-text, 0.72);
 }
 
 .links {
   display: flex;
-  align-content: start;
+  align-items: center;
   flex-wrap: wrap;
+  min-height: 4.2rem;
+  grid-area: nav;
   gap: 1rem 1.8rem;
 }
 
@@ -117,18 +128,62 @@ defineProps<{
 }
 
 .meta {
+  grid-area: social;
   display: grid;
   justify-items: end;
   gap: 1.4rem;
 }
 
-@include respond-to(tablet-medium) {
-  .inner {
-    grid-template-columns: 1fr;
-  }
+.legal {
+  grid-area: legal;
+  display: grid;
+  gap: .8rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: rgba($color-text, .7);
+}
 
-  .meta {
+.legalHeading {
+  margin: 0;
+  font-weight: 500;
+  color: $color-text;
+}
+
+.legalDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 2rem;
+}
+
+.copy {
+  grid-area: copy;
+  align-self: end;
+  text-align: right;
+}
+
+.inner {
+  @include respond-to(tablet-medium) {
+    grid-template-columns: 1fr;
+    grid-template-areas: "brand" "nav" "social" "legal" "copy";
+    gap: 2rem;
+  }
+}
+
+.meta {
+  @include respond-to(tablet-medium) {
     justify-items: start;
+  }
+}
+
+.links {
+  @include respond-to(tablet-medium) {
+    min-height: 0;
+  }
+}
+
+.copy {
+  @include respond-to(tablet-medium) {
+    text-align: left;
   }
 }
 </style>

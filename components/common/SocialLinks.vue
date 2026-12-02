@@ -13,15 +13,15 @@ defineProps<{
 }>();
 // #endregion
 // #region Constants
-const ICON_DIC: Record<'telegram' | 'vk', Component> = {
-  'telegram': Telegram,             
-  'vk': VK,             
-}
+const icons: Record<string, Component> = {
+  telegram: Telegram,
+  vk: VK
+};
 // #endregion
 </script>
 
 <template>
-  <div :class="$style.list">
+  <div :class="[$style.SocialLinks, $style.list]">
     <a
       v-for="item in items"
       :key="item.label"
@@ -31,12 +31,16 @@ const ICON_DIC: Record<'telegram' | 'vk', Component> = {
       rel="noreferrer"
       :aria-label="item.label"
     >
-      <component :is="ICON_DIC[item.label] ?? ICON_DIC[item.label]" :class="$style.icon"/>
+      <component :is="icons[item.label.toLowerCase()]" :class="$style.icon" />
     </a>
   </div>
 </template>
 
 <style module lang="scss">
+.SocialLinks {
+  --component-root: 1;
+}
+
 .list {
   display: inline-flex;
   flex-wrap: wrap;
@@ -54,8 +58,7 @@ const ICON_DIC: Record<'telegram' | 'vk', Component> = {
   background: #fff;
   text-decoration: none;
   color: $color-text;
-  transition:
-    transform 180ms ease,
+  transition: transform 180ms ease,
     border-color 180ms ease,
     background-color 180ms ease;
   backdrop-filter: blur(1.4rem);

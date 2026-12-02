@@ -14,7 +14,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="content.id" :class="$style.section">
+  <section :id="content.id" :class="[$style.ContactsSection, $style.section]">
     <div class="container">
       <div :class="$style.shell">
         <SectionHeading
@@ -45,6 +45,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.ContactsSection {
+  --component-root: 1;
+}
+
 .section {
   padding: 0 0 clamp(7.2rem, 10vw, 12rem);
 }
@@ -53,10 +57,9 @@ defineProps<{
   display: grid;
   gap: 2.8rem;
   padding: 3.2rem;
-  border-radius: 3.6rem;
-  background:
-    radial-gradient(circle at top right, rgba($color-accent, 0.32), transparent 28%),
-    linear-gradient(180deg, #181818 0%, #0f0f0f 100%);
+  border-radius: .8rem;
+  background: radial-gradient(circle at top right, rgba($color-accent, 0.32), transparent 28%),
+    linear-gradient(145deg, #153d3a 0%, #0a2422 100%);
 }
 
 .bottom {
@@ -70,7 +73,7 @@ defineProps<{
   display: grid;
   min-height: 100%;
   padding: 2.4rem;
-  border-radius: 2.8rem;
+  border-radius: .8rem;
   border: .1rem solid rgb(255 250 246 / 12%);
   background: rgb(255 250 246 / 6%);
   gap: 1.8rem;
@@ -102,22 +105,20 @@ defineProps<{
   position: relative;
   overflow: hidden;
   min-height: 28rem;
-  border-radius: 2.4rem;
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 2%));
+  border-radius: .8rem;
+  background: linear-gradient(135deg, rgb(255 255 255 / 8%), rgb(255 255 255 / 2%));
 }
 
 .mapVisual span {
   position: absolute;
-  border-radius: 99.9rem;
+  border-radius: .8rem;
 }
 
 .mapVisual span:nth-child(1) {
   inset: 18% 20% auto;
   height: .1rem;
   background: rgb(255 250 246 / 18%);
-  box-shadow:
-    0 4.4rem 0 rgb(255 250 246 / 14%),
+  box-shadow: 0 4.4rem 0 rgb(255 250 246 / 14%),
     0 8.8rem 0 rgb(255 250 246 / 12%),
     0 13.2rem 0 rgb(255 250 246 / 10%);
 }
@@ -128,8 +129,7 @@ defineProps<{
   left: 28%;
   width: .1rem;
   background: rgb(255 250 246 / 18%);
-  box-shadow:
-    5.6rem 0 0 rgb(255 250 246 / 12%),
+  box-shadow: 5.6rem 0 0 rgb(255 250 246 / 12%),
     11.2rem 0 0 rgb(255 250 246 / 10%);
 }
 
@@ -142,30 +142,36 @@ defineProps<{
   box-shadow: 0 0 0 1.4rem rgba($color-accent, 0.12);
 }
 
-@include respond-to(tablet-medium) {
-  .bottom {
+.bottom {
+  @include respond-to(tablet-medium) {
     grid-template-columns: 1fr;
   }
 }
 
-@include respond-to(mobile) {
-  .shell {
+.shell {
+  @include respond-to(mobile) {
     padding: 1.6rem;
-    border-radius: 2.4rem;
+    border-radius: .8rem;
     gap: 2rem;
   }
+}
 
-  .mapCard {
+.mapCard {
+  @include respond-to(mobile) {
     padding: 1.6rem;
-    border-radius: 2rem;
+    border-radius: .8rem;
   }
+}
 
-  .mapVisual {
+.mapVisual {
+  @include respond-to(mobile) {
     min-height: 20rem;
-    border-radius: 1.8rem;
+    border-radius: .8rem;
   }
+}
 
-  .mapText {
+.mapText {
+  @include respond-to(mobile) {
     @include text(p3);
   }
 }

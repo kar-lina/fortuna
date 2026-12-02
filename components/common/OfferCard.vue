@@ -12,7 +12,7 @@ defineProps<{
 </script>
 
 <template>
-  <article :class="$style.card">
+  <article :class="[$style.OfferCard, $style.card]">
     <p :class="$style.meta">{{ content.meta }}</p>
     <h3 :class="$style.title">{{ content.title }}</h3>
     <p :class="$style.text">{{ content.text }}</p>
@@ -21,15 +21,18 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.OfferCard {
+  --component-root: 1;
+}
+
 .card {
   display: grid;
   min-height: 100%;
   padding: 2.4rem;
-  border-radius: 2.4rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
-  background:
-    radial-gradient(circle at top right, rgba($color-accent, 0.22), transparent 40%),
-    rgb(255 252 248 / 94%);
+  background: radial-gradient(circle at top right, rgba($color-accent, 0.16), transparent 45%),
+    #f1f5f2;
   gap: 1.4rem;
 }
 
@@ -58,17 +61,21 @@ defineProps<{
   color: rgba($color-text, 0.78);
 }
 
-@include respond-to(mobile) {
-  .card {
+.card {
+  @include respond-to(mobile) {
     padding: 2rem;
-    border-radius: 2rem;
+    border-radius: .8rem;
   }
+}
 
-  .title {
+.title {
+  @include respond-to(mobile) {
     @include text(h5);
   }
+}
 
-  .text {
+.text {
+  @include respond-to(mobile) {
     @include text(p3);
   }
 }

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 // #region Imports
-import ActionLink from "@/components/common/ActionLink.vue";
 import type { FormContent } from "@/types/home";
 // #endregion
 
@@ -13,35 +12,25 @@ defineProps<{
 </script>
 
 <template>
-  <form :id="content.anchorId" :class="[$style.card, compact ? $style.compact : null]" @submit.prevent>
-    <p :class="$style.badge">{{ content.badge }}</p>
-    <h3 :class="$style.title">{{ content.title }}</h3>
-    <p :class="$style.description">{{ content.description }}</p>
+  <div :id="content.anchorId" :class="[$style.LeadFormCard, [$style.card, compact ? $style.compact : null]]">
+    <p :class="$style.badge">Связаться со студией</p>
+    <h3 :class="$style.title">Поможем выбрать занятие</h3>
+    <p :class="$style.description">Ответим на вопросы о направлениях и расписании.</p>
 
-    <label
-      v-for="field in content.fields"
-      :key="field.name"
-      :class="$style.field"
-    >
-      <span :class="$style.label">{{ field.label }}</span>
-      <input
-        :name="field.name"
-        :type="field.type"
-        :placeholder="field.placeholder"
-        :class="$style.input"
-      >
-    </label>
-
-    <ActionLink :action="content.button" />
-    <p :class="$style.disclaimer">{{ content.disclaimer }}</p>
-  </form>
+    <p :class="$style.disclaimer">Свяжитесь с нами, чтобы подобрать группу и время занятия.</p>
+    <a :class="$style.contact" href="tel:+79493217077">Позвонить в студию</a>
+  </div>
 </template>
 
 <style module lang="scss">
+.LeadFormCard {
+  --component-root: 1;
+}
+
 .card {
   display: grid;
   padding: 2.8rem;
-  border-radius: 2.8rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
   background: rgb(255 252 248 / 92%);
   gap: 1.6rem;
@@ -110,22 +99,40 @@ defineProps<{
   color: rgba($color-text, 0.62);
 }
 
-@include respond-to(mobile) {
-  .card {
-    padding: 2rem;
-    border-radius: 2.2rem;
-  }
+.contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5rem;
+  padding: 1.2rem 2rem;
+  border-radius: .8rem;
+  background: $color-text;
+  text-decoration: none;
+  color: #fff;
+}
 
-  .title {
+.card {
+  @include respond-to(mobile) {
+    padding: 2rem;
+    border-radius: .8rem;
+  }
+}
+
+.title {
+  @include respond-to(mobile) {
     @include text(h4);
   }
+}
 
-  .description,
+.description,
   .disclaimer {
+  @include respond-to(mobile) {
     @include text(p3);
   }
+}
 
-  .input {
+.input {
+  @include respond-to(mobile) {
     min-height: 4.8rem;
     border-radius: 1.4rem;
   }

@@ -10,7 +10,7 @@ defineProps<{
 </script>
 
 <template>
-  <header :class="[$style.header, tone === 'light' ? $style.light : $style.dark]">
+  <header :class="[$style.SectionHeading, [$style.header, tone === 'light' ? $style.light : $style.dark]]">
     <p :class="$style.label">{{ label }}</p>
     <h2 :class="$style.title">{{ title }}</h2>
     <p :class="$style.description">{{ description }}</p>
@@ -18,6 +18,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.SectionHeading {
+  --component-root: 1;
+}
+
 .header {
   display: grid;
   gap: 1.6rem;
@@ -26,19 +30,19 @@ defineProps<{
 .label {
   margin: 0;
   text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.18em;
 
   @include text(l2);
-
-  letter-spacing: 0.18em;
 }
 
 .title {
   max-width: 72rem;
   margin: 0;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
 
   @include text(h1);
-
-  letter-spacing: -0.04em;
 }
 
 .description {
@@ -53,7 +57,7 @@ defineProps<{
 }
 
 .dark .label {
-  color: $color-muted;
+  color: $color-accent-dark;
 }
 
 .dark .description {
@@ -72,35 +76,46 @@ defineProps<{
   color: rgb(255 250 246 / 78%);
 }
 
-@include respond-to(tablet-medium) {
-  .title {
+.title {
+  @include respond-to(tablet-medium) {
     max-width: 64rem;
 
     @include text(h2);
   }
+}
 
-  .description {
+.description {
+  @include respond-to(tablet-medium) {
     @include text(p2);
   }
 }
 
-@include respond-to(mobile) {
-  .header {
+.header {
+  @include respond-to(mobile) {
     gap: 1.2rem;
   }
+}
 
-  .label {
+.label {
+  @include respond-to(mobile) {
     @include text(l4);
 
     letter-spacing: 0.14em;
   }
+}
 
-  .title {
-    @include text(h3);
+.title {
+  @include respond-to(mobile) {
+    font-size: clamp(2.8rem, 8vw, 3.4rem);
+    font-weight: 400;
+    line-height: 1.1;
   }
+}
 
-  .description {
-    @include text(p3);
+.description {
+  @include respond-to(mobile) {
+    font-size: 1.6rem;
+    line-height: 1.55;
   }
 }
 </style>

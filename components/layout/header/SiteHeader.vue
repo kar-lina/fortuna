@@ -23,6 +23,10 @@ const updateHeaderCompact = () => {
   isHeaderCompact.value = window.scrollY > 24;
 };
 
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === "Escape") closeMenu();
+};
+
 watch(isMenuOpen, (isOpen) => {
   if (import.meta.server) {
     return;
@@ -34,27 +38,26 @@ watch(isMenuOpen, (isOpen) => {
 onMounted(() => {
   updateHeaderCompact();
   window.addEventListener("scroll", updateHeaderCompact, { passive: true });
+  window.addEventListener("keydown", onKeydown);
 });
 
 onBeforeUnmount(() => {
   if (import.meta.client) {
     document.body.classList.remove("is-menu-open");
     window.removeEventListener("scroll", updateHeaderCompact);
+    window.removeEventListener("keydown", onKeydown);
   }
 });
 // #endregion
 </script>
 
 <template>
-  <header :class="[$style.header, isHeaderCompact ? $style.headerCompact : null]">
+  <header :class="[$style.SiteHeader, [$style.header, isHeaderCompact ? $style.headerCompact : null, isMenuOpen ? $style.headerOpen : null]]">
     <div class="container">
       <div :class="$style.bar">
-        <a href="#" :class="$style.brand">
+        <a href="#" :class="$style.brand" aria-label="Fortuna — на главную">
           <StudioMark :class="$style.logo" />
-          <!-- <span :class="$style.brandText">
-            <strong>{{ content.brand.title }}</strong>
-            <small>{{ content.brand.subtitle }}</small>
-          </span> -->
+          <span :class="$style.brandSubtitle">Танцевальная студия</span>
         </a>
 
         <nav :class="$style.nav" aria-label="Основная навигация">
@@ -87,6 +90,7 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
+      <Teleport to="body">
       <Transition name="menu-panel">
         <div
           v-if="isMenuOpen"
@@ -95,13 +99,14 @@ onBeforeUnmount(() => {
         >
           <nav :class="$style.mobileNav" aria-label="Мобильная навигация">
             <a
-              v-for="item in content.navigation"
+              v-for="(item, index) in content.navigation"
               :key="item.label"
               :href="item.href"
               :class="$style.mobileNavLink"
               @click="closeMenu"
             >
-              {{ item.label }}
+              <span :class="$style.navNumber">{{ String(index + 1).padStart(2, "0") }}</span>
+              <span>{{ item.label }}</span>
             </a>
           </nav>
 
@@ -116,13 +121,18 @@ onBeforeUnmount(() => {
           </div>
         </div>
       </Transition>
+      </Teleport>
     </div>
   </header>
 </template>
 
 <style module lang="scss">
+.SiteHeader {
+  --component-root: 1;
+}
+
 .header {
-  position: fixed;
+  position: sticky;
   top: 0;
   z-index: 10;
   width: 100%;
@@ -130,27 +140,44 @@ onBeforeUnmount(() => {
   background: rgb(255 250 246 / 72%);
 }
 
+.headerOpen {
+  background: #f6f9f4;
+}
+
 .bar {
   position: relative;
   z-index: 12;
   display: grid;
   align-items: center;
-  padding: 1.6rem 2rem;
+  padding: 1.6rem 0;
   grid-template-columns: auto 1fr auto;
   gap: 1.8rem;
 }
 
 .brand {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-decoration: none;
   color: $color-text;
-  gap: 1.2rem;
+  gap: 0;
 }
 
 .logo {
-  width: 20.2rem;
-  height: 6.2rem;
+  display: block;
+  width: 15rem;
+  height: auto;
+}
+
+.brandSubtitle {
+  margin-top: .2rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: .8rem;
+  line-height: 1;
+  letter-spacing: .14em;
+  color: $color-accent-dark;
 }
 
 .brandText {
@@ -239,8 +266,7 @@ onBeforeUnmount(() => {
   border: .1rem solid rgba($color-text, 0.1);
   background: rgb(255 255 255 / 72%);
   color: $color-text;
-  transition:
-    background-color 180ms ease,
+  transition: background-color 180ms ease,
     border-color 180ms ease;
   cursor: pointer;
 }
@@ -251,8 +277,7 @@ onBeforeUnmount(() => {
   height: .2rem;
   border-radius: 99.9rem;
   background: $primary-default;
-  transition:
-    transform 180ms ease,
+  transition: transform 180ms ease,
     opacity 180ms ease;
 }
 
@@ -279,44 +304,57 @@ onBeforeUnmount(() => {
 .mobilePanel {
   position: fixed;
   inset: 0;
-  z-index: 11;
+  z-index: 9;
   overflow: auto;
   display: none;
-  align-content: start;
-  min-height: 100svh;
-  padding: 12rem max(1.6rem, calc((100vw - 128rem) / 2 + 1.6rem)) 3.2rem;
-  background:
-    radial-gradient(circle at top right, rgba($color-accent, 0.24), transparent 34%),
-    linear-gradient(180deg, $color-surface 0%, #fff6ef 100%);
+  align-content: center;
+  height: 100svh;
+  padding: 8rem max(2rem, calc((100vw - 128rem) / 2 + 1.6rem)) max(2rem, env(safe-area-inset-bottom));
+  background: #f6f9f4;
 }
 
 .mobileNav {
   display: grid;
-  gap: 0;
+  gap: .4rem;
 }
 
 .mobileNavLink {
-  padding: 1.8rem 0;
-  border-bottom: .1rem solid rgba($color-text, 0.08);
+  display: grid;
+  grid-template-columns: 2.8rem 1fr;
+  align-items: center;
+  min-height: 4.4rem;
+  padding: .6rem 1.2rem;
+  border-radius: 1rem;
   text-decoration: none;
-
-  @include text(h3);
-
+  font-size: clamp(1.7rem, 2.5svh, 2.2rem);
+  font-weight: 500;
   color: $color-text;
+}
+
+.mobileNavLink:hover, .mobileNavLink:focus-visible {
+  background: rgba($color-accent, .1);
+}
+
+.navNumber {
+  font-size: 1.1rem;
+  letter-spacing: .05em;
+  color: $color-accent;
 }
 
 .mobileMeta {
   display: grid;
-  justify-items: start;
-  gap: 1.8rem;
-  margin-top: 3.2rem;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.2rem 1.6rem;
+  margin-top: 2rem;
+  padding: 1.8rem 1rem 0;
+  border-top: .1rem solid rgba($color-accent-dark, .18);
 }
 
 .mobilePhone {
   text-decoration: none;
-
-  @include text(l2-regular);
-
+  font-size: 1.6rem;
+  font-weight: 500;
   color: $color-accent-dark;
 }
 
@@ -326,116 +364,201 @@ onBeforeUnmount(() => {
   justify-content: center;
   min-height: 4.8rem;
   padding: 0 2rem;
-  border-radius: 99.9rem;
-  background: $color-text;
+  border-radius: .8rem;
+  background: $color-accent-dark;
   text-decoration: none;
-
-  @include text(l2-regular);
-
+  font-size: 1.4rem;
+  font-weight: 500;
   color: $color-surface;
 }
 
-@include respond-to(tablet) {
-  .header {
+.header {
+  @include respond-to(tablet) {
     transition: padding 220ms ease;
   }
+}
 
-  .bar {
+.bar {
+  @include respond-to(tablet) {
     border: none;
-    transition:
-      padding 220ms ease,
+    transition: padding 220ms ease,
       border-radius 220ms ease,
       background-color 220ms ease;
     grid-template-columns: 1fr auto;
     gap: 1.2rem;
   }
+}
 
-  .nav,
+.nav,
   .meta {
+  @include respond-to(tablet) {
     display: none;
   }
+}
 
-  .menuButton {
+.menuButton {
+  @include respond-to(tablet) {
     display: flex;
   }
+}
 
-  .mobilePanel {
+.mobilePanel {
+  @include respond-to(tablet) {
     display: grid;
   }
+}
 
-  .brandText strong {
+.brandText strong {
+  @include respond-to(tablet) {
     letter-spacing: 0.18em;
   }
+}
 
-  .headerCompact {
+.headerCompact {
+  @include respond-to(tablet) {
     padding: 0;
   }
+}
 
-  .headerCompact :global(.container) {
-    width: 100%;
-  }
-
-  .headerCompact .bar {
-    padding: 1rem 2rem;
+.headerCompact .bar {
+  @include respond-to(tablet) {
+    padding: 1rem 0;
     border-radius: 0;
     border-right: 0;
     border-left: 0;
-    background: rgb(255 250 246 / 92%);
+    background: transparent;
   }
+}
 
-  .headerCompact .menuButton {
+.headerCompact .menuButton {
+  @include respond-to(tablet) {
     width: 4.2rem;
     height: 4.2rem;
   }
 }
 
-@include respond-to(mobile) {
-  .headerCompact .bar {
-    padding: .8rem 1.2rem;
+.header {
+  @include respond-to(mobile) {
+    border-bottom: .1rem solid rgba($color-accent-dark, .1);
+    background: $color-surface;
   }
+}
 
-  .headerCompact .menuButton {
-    width: 4rem;
-    height: 4rem;
+.headerOpen {
+  @include respond-to(mobile) {
+    border-bottom-color: transparent;
+    background: #f6f9f4;
   }
+}
 
-  .bar {
-    padding: 1rem 1.2rem;
-    border-radius: 2rem;
+.headerCompact .bar {
+  @include respond-to(mobile) {
+    padding: .6rem 0;
   }
+}
 
-  .brand {
+.headerCompact .menuButton {
+  @include respond-to(mobile) {
+    width: 4.4rem;
+    height: 4.4rem;
+  }
+}
+
+.bar {
+  @include respond-to(mobile) {
+    min-height: 6rem;
+    padding: .6rem 0;
+    border-radius: 0;
+  }
+}
+
+.brand {
+  @include respond-to(mobile) {
+    width: max-content;
     min-width: 0;
-    gap: .8rem;
+    height: 5.2rem;
   }
+}
 
-  .brandText {
+.logo {
+  @include respond-to(mobile) {
+    display: block;
+    width: 13.5rem;
+    height: auto;
+  }
+}
+
+.brandSubtitle {
+  @include respond-to(mobile) {
+    font-size: .7rem;
+  }
+}
+
+.brandText {
+  @include respond-to(mobile) {
     min-width: 0;
   }
+}
 
-  .brandText strong {
+.brandText strong {
+  @include respond-to(mobile) {
     @include text(l3-regular);
   }
+}
 
-  .brandText small {
+.brandText small {
+  @include respond-to(mobile) {
     @include text(l5);
 
     letter-spacing: 0.12em;
   }
+}
 
-  .menuButton {
+.menuButton {
+  @include respond-to(mobile) {
     width: 4.4rem;
     height: 4.4rem;
+    border: 0;
+    background: $color-accent-dark;
   }
+}
 
-  .mobilePanel {
-    padding: 10rem 3rem 2.4rem;
+.menuButton span {
+  @include respond-to(mobile) {
+    background: white;
   }
+}
 
-  .mobileNavLink {
-    padding: 1.5rem 0;
+.mobilePanel {
+  @include respond-to(mobile) {
+    padding: 7rem 1.6rem max(1.2rem, env(safe-area-inset-bottom));
+  }
+}
 
-    @include text(h4);
+.mobileNavLink {
+  @include respond-to(mobile) {
+    padding: .5rem 1rem;
+  }
+}
+
+.mobilePanel {
+  @media (max-height: 680px) {
+    align-content: start;
+  }
+}
+
+.mobileNavLink {
+  @media (max-height: 680px) {
+    min-height: 4rem;
+    font-size: 1.6rem;
+  }
+}
+
+.mobileMeta {
+  @media (max-height: 680px) {
+    gap: .8rem;
+    margin-top: .8rem;
+    padding: 1.2rem 1rem 0;
   }
 }
 </style>

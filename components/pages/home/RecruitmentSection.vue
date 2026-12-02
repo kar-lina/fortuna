@@ -9,7 +9,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="content.id" class="section">
+  <section :id="content.id" class="section" :class="$style.RecruitmentSection">
     <div class="container">
       <div :class="$style.layout">
         <SectionHeading
@@ -31,14 +31,17 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.RecruitmentSection {
+  --component-root: 1;
+}
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(30rem, .8fr);
   align-items: end;
   padding: clamp(2.4rem, 5vw, 5.6rem);
-  border-radius: 3.6rem;
-  background:
-    radial-gradient(circle at 100% 0, rgba($color-accent, .5), transparent 38%),
+  border-radius: .8rem;
+  background: radial-gradient(circle at 100% 0, rgba($color-accent, .5), transparent 38%),
     linear-gradient(135deg, #211c19 0%, #100e0d 100%);
   gap: 3.2rem;
 }
@@ -65,40 +68,44 @@ defineProps<{
   @include text(p2);
 }
 
-.list li::before {
+.list li:before {
+  content: "";
   width: .8rem;
   height: .8rem;
   border-radius: 50%;
   background: $color-accent;
   box-shadow: 0 0 0 .5rem rgba($color-accent, .16);
-  content: "";
 }
 
 .side :global(a) {
   width: max-content;
   background: $color-accent;
-  color: $color-text;
+  color: #fff;
 }
 
-@include respond-to(tablet-medium) {
-  .layout {
+.layout {
+  @include respond-to(tablet-medium) {
     grid-template-columns: 1fr;
     align-items: start;
   }
 }
 
-@include respond-to(mobile) {
-  .layout {
+.layout {
+  @include respond-to(mobile) {
     padding: 2.4rem;
-    border-radius: 2.4rem;
+    border-radius: .8rem;
     gap: 2.4rem;
   }
+}
 
-  .list li {
+.list li {
+  @include respond-to(mobile) {
     @include text(p3);
   }
+}
 
-  .side :global(a) {
+.side :global(a) {
+  @include respond-to(mobile) {
     width: 100%;
   }
 }

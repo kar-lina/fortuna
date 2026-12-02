@@ -1,5 +1,6 @@
 <script setup lang="ts">
 // #region Imports
+import JourneyLine from "@/components/common/JourneyLine.vue";
 import pageContent from "@/content/home-page.json";
 import SiteFooter from "@/components/layout/footer/SiteFooter.vue";
 import SiteHeader from "@/components/layout/header/SiteHeader.vue";
@@ -12,11 +13,29 @@ import OffersSection from "@/components/pages/home/OffersSection.vue";
 import ProgramsSection from "@/components/pages/home/ProgramsSection.vue";
 import RecruitmentSection from "@/components/pages/home/RecruitmentSection.vue";
 import TeachersSection from "@/components/pages/home/TeachersSection.vue";
+import VideoSection from "@/components/pages/home/VideoSection.vue";
 import type { HomePageContent } from "@/types/home";
 // #endregion
 
 // #region Data
 const content = pageContent as HomePageContent;
+const pageElement = ref<HTMLElement | null>(null);
+let sectionObserver: IntersectionObserver | undefined;
+
+onMounted(() => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  sectionObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("section-reveal-visible");
+        sectionObserver?.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.08 });
+  pageElement.value?.querySelectorAll("section.section > .container").forEach((element) => sectionObserver?.observe(element));
+});
+
+onBeforeUnmount(() => sectionObserver?.disconnect());
 const { public: publicConfig } = useRuntimeConfig();
 const siteUrl = publicConfig.siteUrl.replace(/\/$/, "");
 const canonicalUrl = `${siteUrl}/`;
@@ -98,7 +117,8 @@ useHead({
 </script>
 
 <template>
-  <div :class="$style.page">
+  <div ref="pageElement" :class="$style.page">
+    <JourneyLine :class="$style.journeyLayer" />
     <SiteHeader :content="content.header" />
     <HeroSection :content="content.hero" />
     <RecruitmentSection :content="content.recruitment" />
@@ -107,15 +127,71 @@ useHead({
     <ProgramsSection :content="content.programs" />
     <TeachersSection :content="content.teachers" />
     <ClubLifeSection :content="content.clubLife" />
+    <VideoSection />
     <OffersSection :content="content.offers" />
     <!-- <RentSection :content="content.rent" /> -->
     <ContactsSection :content="content.contacts" />
+    <section data-journey-end :class="$style.finale">
+      <div class="container">
+        <p :class="$style.finaleLabel">ТВОЙ ПУТЬ В FORTUNA</p>
+        <h2>Танцуй свободно.<br><em>Чувствуй себя собой.</em></h2>
+        <a href="#contacts">Начать танцевать</a>
+      </div>
+    </section>
     <SiteFooter :content="content.footer" />
   </div>
 </template>
 
 <style module lang="scss">
 .page {
+  position: relative;
   min-height: 100vh;
+  isolation: isolate;
+}
+
+.page > :not(.journeyLayer, header) {
+  position: relative;
+  z-index: 1;
+}
+
+.finale {
+  padding: clamp(5rem, 8vw, 10rem) 0;
+  text-align: center;
+}
+
+.finaleLabel {
+  margin: 0 0 1.8rem;
+  font-size: 1.2rem;
+  letter-spacing: .16em;
+  color: #024f4c;
+}
+
+.finale h2 {
+  margin: 0;
+  font-size: clamp(3.2rem, 5vw, 6.4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+
+.finale h2 em {
+  font-style: normal;
+  color: #18817c;
+}
+
+.finale a {
+  display: inline-flex;
+  margin-top: 2.8rem;
+  padding: 1.4rem 2rem;
+  border-radius: .8rem;
+  background: #024f4c;
+  text-decoration: none;
+  color: white;
+}
+
+.finale {
+  @media (max-width: 719px) {
+    padding: 5rem 0;
+  }
 }
 </style>

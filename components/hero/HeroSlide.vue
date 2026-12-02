@@ -7,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <div :class="$style.HeroSlide">
+  <div :class="[$style.HeroSlide, $style.HeroSlide]">
     <img
       :src="slide.imageSrc"
       :alt="slide.title"
@@ -61,49 +61,59 @@ defineProps<{
   bottom: 0;
   z-index: 1;
   width: 100%;
-  padding: 0 2.4rem 4.8rem;
-  background: linear-gradient(180deg, transparent 35%, rgb(12 10 8 / 78%) 100%);
+  padding: 12rem clamp(2.4rem, 4vw, 5rem) 4rem;
+  background: linear-gradient(180deg, transparent, rgb(12 10 8 / 88%));
+}
+
+.caption :global(.container) {
+  width: 100%;
 }
 
 .title {
-  margin-bottom: 4rem;
+  max-width: 70%;
+  margin: 0;
+  font-size: clamp(3rem, 4vw, 5rem);
+  font-weight: 400;
+  line-height: 1.08;
   letter-spacing: -0.02em;
   color: #fff;
-
-  @include text(h2);
 }
 
 .text {
+  max-width: min(60rem, 65%);
   margin: 1.2rem 0 0;
-
-  @include text(h4);
-
+  font-size: 1.7rem;
+  line-height: 1.5;
   color: rgb(255 255 255 / 88%);
 }
 
-@include respond-to(tablet-medium) {
-  .caption {
-    padding: 2.4rem 2.4rem 7.2rem;
+.caption {
+  @include respond-to(tablet-medium) {
+    padding: 8rem 2.4rem 8rem;
   }
 }
 
-@include respond-to(mobile) {
-  .caption {
+.caption {
+  @include respond-to(mobile) {
     right: 0;
     bottom: 0;
     left: 0;
     max-width: none;
-    padding: 2rem .8rem 5.6rem;
+    padding: 10rem 2rem 8rem;
   }
+}
 
-  .title {
-    @include text(h5);
-
-    margin-bottom: 1.2rem;
+.title {
+  @include respond-to(mobile) {
+    max-width: 100%;
+    font-size: clamp(2.8rem, 8vw, 3.4rem);
   }
+}
 
-  .text {
-    @include text(p3);
+.text {
+  @include respond-to(mobile) {
+    max-width: 100%;
+    font-size: 1.6rem;
   }
 }
 </style>

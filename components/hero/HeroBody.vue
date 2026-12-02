@@ -15,7 +15,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="container">
+  <div class="container" :class="$style.HeroBody">
     <div :class="$style.root">
       <div :class="$style.actions">
         <ActionLink :action="primaryAction" />
@@ -30,7 +30,6 @@ defineProps<{
       </div>
 
       <div :class="$style.visual">
-        <div :class="$style.orbit" />
         <div :class="$style.cards">
           <article
             v-for="item in visualCards"
@@ -47,6 +46,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.HeroBody {
+  --component-root: 1;
+}
+
 .root {
   position: relative;
 }
@@ -55,22 +58,22 @@ defineProps<{
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  margin-top: 5.44rem;
-  gap: 2.24rem;
+  margin-top: 3rem;
+  gap: 1.2rem;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.56rem;
-  margin-top: 6.08rem;
+  gap: 1.2rem;
+  margin-top: 3.2rem;
 }
 
 .statCard {
   display: grid;
   gap: 1.6rem;
-  padding: 3.2rem;
-  border-radius: 3.2rem;
+  padding: 2rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
   background: rgb(255 252 248 / 82%);
 }
@@ -93,44 +96,21 @@ defineProps<{
   pointer-events: none;
 }
 
-.orbit {
-  position: absolute;
-  top: -6.4rem;
-  right: 0;
-  width: 35.2rem;
-  height: 35.2rem;
-  border-radius: 50%;
-  border: .1rem solid rgba($color-accent, 0.24);
-  box-shadow:
-    0 0 0 2.2rem rgba($color-accent, 0.05),
-    0 0 0 4.4rem rgba($color-accent, 0.03);
-}
-
 .cards {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.24rem;
-  padding-top: 6.08rem;
+  gap: 1.2rem;
+  padding-top: 1.2rem;
 }
 
 .visualCard {
   display: grid;
   padding: 1.8rem;
-  border-radius: 2.2rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 244 235 / 84%));
+  background: linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 244 235 / 84%));
   gap: 2rem;
-
-}
-
-.visualCard:nth-child(2) {
-  transform: translateY(2.6rem);
-}
-
-.visualCard:nth-child(3) {
-  transform: translateY(5.6rem);
 }
 
 .visualCard h2,
@@ -148,73 +128,117 @@ defineProps<{
   color: rgba($color-text, 0.72);
 }
 
-@include respond-to(tablet-medium) {
-  .stats,
+.stats,
   .cards {
+  @include respond-to(tablet-medium) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .stats {
+.stats {
+  @include respond-to(tablet-medium) {
     gap: 1.8rem;
   }
+}
 
-  .cards {
-    padding-top: 4rem;
+.cards {
+  @include respond-to(tablet-medium) {
+    padding-top: 1.2rem;
   }
+}
 
-  .visualCard:nth-child(3) {
+.visualCard:nth-child(3) {
+  @include respond-to(tablet-medium) {
     transform: none;
   }
 }
 
-@include respond-to(mobile) {
-  .stats,
+.stats,
   .cards {
+  @include respond-to(mobile) {
     grid-template-columns: 1fr;
   }
+}
 
-  .actions {
+.actions {
+  @include respond-to(mobile) {
     align-items: stretch;
     margin-top: 3.2rem;
     gap: 1.2rem;
   }
+}
 
-  .stats {
+.stats {
+  @include respond-to(mobile) {
     gap: 1.4rem;
     margin-top: 4rem;
   }
+}
 
-  .statCard {
-    padding: 2rem;
-    border-radius: 2.2rem;
+.statCard {
+  @include respond-to(mobile) {
+    display: grid;
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    align-items: center;
+    padding: 1.6rem;
+    border-radius: .8rem;
     gap: 1rem;
   }
+}
 
-  .cards {
+.cards {
+  @include respond-to(mobile) {
     gap: 1.4rem;
-    padding-top: 4rem;
+    padding-top: 1.2rem;
   }
+}
 
-  .visual {
+.visual {
+  @include respond-to(mobile) {
     max-width: 76rem;
   }
+}
 
-  .visualCard:nth-child(2),
+.visualCard:nth-child(2),
   .visualCard:nth-child(3) {
+  @include respond-to(mobile) {
     transform: none;
   }
+}
 
-  .visualCard {
-    border-radius: 2rem;
+.visualCard {
+  @include respond-to(mobile) {
+    padding: 1.6rem;
+    border-radius: .8rem;
     gap: 1.2rem;
   }
+}
 
-  .visualCard h2,
-  .statCard strong {
-    @include text(h4);
+.visualCard h2 {
+  @include respond-to(mobile) {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.25;
   }
+}
 
-  .root {
+.visualCard p, .statCard span {
+  @include respond-to(mobile) {
+    font-size: 1.6rem;
+    line-height: 1.5;
+  }
+}
+
+.statCard strong {
+  @include respond-to(mobile) {
+    font-size: 2.4rem;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+}
+
+.root {
+  @include respond-to(mobile) {
     padding-top: 2.4rem;
   }
 }

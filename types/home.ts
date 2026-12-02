@@ -204,6 +204,12 @@ export interface ContactsContent {
 }
 
 export interface FooterContent {
+  legal: {
+    name: string;
+    inn: string;
+    ogrnip: string;
+    email: string;
+  };
   brand: BrandInfo;
   text: string;
   links: ActionLink[];

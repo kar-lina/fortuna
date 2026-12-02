@@ -11,7 +11,7 @@ defineProps<{
 </script>
 
 <template>
-  <div :class="$style.grid">
+  <div :class="[$style.ContactList, $style.grid]">
     <article v-for="item in items" :key="item.title" :class="$style.card">
       <h3 :class="$style.title">{{ item.title }}</h3>
       <ul :class="$style.list">
@@ -22,6 +22,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.ContactList {
+  --component-root: 1;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -30,7 +34,7 @@ defineProps<{
 
 .card {
   padding: 2.2rem;
-  border-radius: 2.4rem;
+  border-radius: .8rem;
   border: .1rem solid rgb(255 250 246 / 12%);
   background: rgb(255 250 246 / 6%);
 }
@@ -55,23 +59,27 @@ defineProps<{
   gap: 1rem;
 }
 
-@include respond-to(tablet) {
-  .grid {
+.grid {
+  @include respond-to(tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@include respond-to(mobile) {
-  .grid {
+.grid {
+  @include respond-to(mobile) {
     grid-template-columns: 1fr;
   }
+}
 
-  .card {
+.card {
+  @include respond-to(mobile) {
     padding: 1.8rem;
-    border-radius: 2rem;
+    border-radius: .8rem;
   }
+}
 
-  .list {
+.list {
+  @include respond-to(mobile) {
     @include text(p3);
   }
 }

@@ -17,7 +17,7 @@ const isExternal = computed(() => props.action.href.startsWith("http"));
 <template>
   <a
     :href="action.href"
-    :class="[$style.link, $style[action.variant ?? 'primary']]"
+    :class="[$style.ActionLink, [$style.link, $style[action.variant ?? 'primary']]]"
     :target="isExternal ? '_blank' : undefined"
     :rel="isExternal ? 'noreferrer' : undefined"
   >
@@ -26,37 +26,45 @@ const isExternal = computed(() => props.action.href.startsWith("http"));
 </template>
 
 <style module lang="scss">
+.ActionLink {
+  --component-root: 1;
+}
+
 .link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 5rem;
-  padding: 0 2.2rem;
-  border-radius: 99.9rem;
+  min-height: 5.2rem;
+  padding: 1.2rem 2rem;
+  border-radius: 1.2rem;
   border: .1rem solid transparent;
   text-decoration: none;
-  font-weight: 600;
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: border-color 180ms ease,
     background-color 180ms ease,
     color 180ms ease;
 }
 
-.link:hover {
-  transform: translateY(-.2rem);
-}
-
 .primary {
-  background: $color-text;
+  background: $color-accent-dark;
   color: $color-surface;
 }
 
+.primary:hover {
+  background: #073d3b;
+}
+
 .secondary {
-  border-color: rgba($color-text, 0.12);
-  background: rgb(255 255 255 / 72%);
-  color: $color-text;
-  backdrop-filter: blur(1.4rem);
+  border-color: rgba($color-accent-dark, .24);
+  background: transparent;
+  color: $color-accent-dark;
+}
+
+.secondary:hover {
+  border-color: $color-accent;
+  background: rgba($color-accent, .07);
 }
 
 .text {
@@ -65,27 +73,29 @@ const isExternal = computed(() => props.action.href.startsWith("http"));
   padding: 0;
   border-radius: 0;
   border: 0;
-  font-weight: 700;
+  gap: .8rem;
+  font-weight: 500;
   color: $color-text;
 }
 
 .text:hover {
   color: $color-accent-deep;
-  transform: none;
 }
 
-@include respond-to(mobile) {
-  .link {
+.link {
+  @include respond-to(mobile) {
     width: 100%;
     min-height: 4.8rem;
-    padding: 0 1.8rem;
+    padding: 1.2rem 1.6rem;
     text-align: center;
-
-    @include text(l3-regular);
+    font-size: 1.4rem;
   }
+}
 
-  .text {
+.text {
+  @include respond-to(mobile) {
     width: auto;
+    padding: 0;
   }
 }
 </style>

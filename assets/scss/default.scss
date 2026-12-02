@@ -1,52 +1,92 @@
 @use "shared" as *;
 
 :root {
-    color-scheme: light;
-    scrollbar-color: $opacity-main-40 $white;
+  color-scheme: light;
+  scrollbar-color: $opacity-main-40 $white;
+}
+
+html {
+  scroll-padding-top: 10rem;
+}
+
+:focus-visible {
+  outline: .3rem solid $color-accent;
+  outline-offset: .3rem;
+}
+
+*, *:before, *:after {
+  @media (prefers-reduced-motion: reduce) {
+    /* User motion preferences must override component animation settings. */
+
+    /* stylelint-disable declaration-no-important */
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+
+    /* stylelint-enable declaration-no-important */
+  }
 }
 
 body {
-    background:
-        radial-gradient(circle at top, rgba($color-accent, 0.18), transparent 30%),
+  background: radial-gradient(circle at top, rgba($color-accent, 0.18), transparent 30%),
         linear-gradient(180deg, $color-surface 0%, #fff6ef 100%);
 }
 
 body.is-menu-open {
-    overflow: hidden;
+  overflow: hidden;
 }
 
 #__nuxt {
-    background-color: $base-0;
+  background-color: $base-0;
 }
 
 .container {
-    width: $container-w;
-    margin: 0 auto;
+  width: $container-w;
+  margin: 0 auto;
 }
 
 .section {
-    padding: 0 0 clamp(7.2rem, 10vw, 12rem);
+  padding: 0 0 clamp(7.2rem, 10vw, 12rem);
 }
 
-@include respond-to(mobile) {
-    .container {
-        width: min(100%, calc(100% - 2.4rem));
-    }
+.section-reveal-visible {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: section-reveal 850ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
 
-    .section {
-        padding-bottom: 7.2rem;
-    }
+@keyframes section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(3.2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  @include respond-to(mobile) {
+    width: min(100%, calc(100% - 2.4rem));
+  }
+}
+
+.section {
+  @include respond-to(mobile) {
+    padding-bottom: 7.2rem;
+  }
 }
 
 .menu-panel-enter-active,
 .menu-panel-leave-active {
-    transition:
-        opacity 240ms ease,
+  transition: opacity 240ms ease,
         transform 320ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .menu-panel-enter-from,
 .menu-panel-leave-to {
-    opacity: 0;
-    transform: translateX(100%);
+  opacity: 0;
+  transform: translateX(100%);
 }

@@ -13,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="content.id" class="section">
+  <section :id="content.id" class="section" :class="$style.RentSection">
     <div class="container">
       <div :class="$style.card">
         <div :class="$style.content">
@@ -41,13 +41,16 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.RentSection {
+  --component-root: 1;
+}
+
 .card {
   display: grid;
   padding: 3rem;
-  border-radius: 3.4rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
-  background:
-    linear-gradient(135deg, rgb(255 245 236 / 94%), rgb(255 255 255 / 84%));
+  background: linear-gradient(135deg, rgb(255 245 236 / 94%), rgb(255 255 255 / 84%));
   grid-template-columns: minmax(0, 1fr) minmax(26rem, 0.7fr);
   gap: 2.4rem;
 }
@@ -89,17 +92,15 @@ defineProps<{
   position: relative;
   overflow: hidden;
   min-height: 32rem;
-  border-radius: 2.8rem;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 80%), rgb(255 238 223 / 90%));
+  border-radius: .8rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 80%), rgb(255 238 223 / 90%));
 }
 
 .floor {
   position: absolute;
   inset: auto 0 0;
   height: 32%;
-  background:
-    linear-gradient(90deg, rgba($color-accent, 0.2), rgba($color-accent-deep, 0.34));
+  background: linear-gradient(90deg, rgba($color-accent, 0.2), rgba($color-accent-deep, 0.34));
   clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 100%);
 }
 
@@ -109,7 +110,7 @@ defineProps<{
   right: 14%;
   width: 32%;
   height: 58%;
-  border-radius: 99.9rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
   background: rgb(255 255 255 / 60%);
 }
@@ -124,8 +125,8 @@ defineProps<{
   background: radial-gradient(circle, rgba($color-accent, 0.46), transparent 70%);
 }
 
-@include respond-to(tablet-medium) {
-  .card {
+.card {
+  @include respond-to(tablet-medium) {
     grid-template-columns: 1fr;
   }
 }

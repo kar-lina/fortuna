@@ -22,7 +22,7 @@ const featured = computed(() =>
 </script>
 
 <template>
-  <article :class="[$style.card, variant === 'featured' ? $style.featured : $style.category]">
+  <article :class="[$style.ProgramCard, [$style.card, variant === 'featured' ? $style.featured : $style.category]]">
     <template v-if="category">
       <div :class="$style.imageWrap">
         <img
@@ -65,18 +65,21 @@ const featured = computed(() =>
 </template>
 
 <style module lang="scss">
+.ProgramCard {
+  --component-root: 1;
+}
+
 .card {
   overflow: hidden;
   display: grid;
-  border-radius: 2.4rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
 }
 
 .category {
   gap: 0;
   padding: 0;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 247 240 / 94%));
+  background: linear-gradient(180deg, rgb(255 255 255 / 92%), rgb(255 247 240 / 94%));
 }
 
 .featured {
@@ -88,6 +91,7 @@ const featured = computed(() =>
 
 .imageWrap {
   position: relative;
+  overflow: hidden;
   height: 25rem;
   background: rgba($color-text, 0.06);
 }
@@ -103,6 +107,19 @@ const featured = computed(() =>
   height: 100%;
   object-fit: cover;
   object-position: center;
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+}
+
+.card:hover .image {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transform: scale(1.06);
+  }
+}
+
+.image {
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 .categoryBody,
@@ -170,33 +187,43 @@ const featured = computed(() =>
   background: $color-accent;
 }
 
-@include respond-to(mobile) {
-  .card {
-    border-radius: 2rem;
+.card {
+  @include respond-to(mobile) {
+    border-radius: .8rem;
   }
+}
 
-  .imageWrap {
+.imageWrap {
+  @include respond-to(mobile) {
     height: 20rem;
   }
+}
 
-  .categoryBody,
+.categoryBody,
   .featuredBody {
+  @include respond-to(mobile) {
     padding: 2rem;
     gap: 1.2rem;
   }
+}
 
-  .eyebrow {
+.eyebrow {
+  @include respond-to(mobile) {
     @include text(l4);
 
     letter-spacing: 0.12em;
   }
+}
 
-  .title {
+.title {
+  @include respond-to(mobile) {
     @include text(h4);
   }
+}
 
-  .description,
+.description,
   .list li {
+  @include respond-to(mobile) {
     @include text(p3);
   }
 }

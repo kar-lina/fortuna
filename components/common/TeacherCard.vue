@@ -12,7 +12,7 @@ defineProps<{
 </script>
 
 <template>
-  <article :class="$style.card">
+  <article :class="[$style.TeacherCard, $style.card]">
     <div :class="$style.avatar" aria-hidden="true">
       <span>{{ content.name.slice(0, 1) }}</span>
     </div>
@@ -32,23 +32,26 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.TeacherCard {
+  --component-root: 1;
+}
+
 .card {
   display: grid;
   padding: 2.4rem;
-  border-radius: 2.8rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
-  background: rgb(255 255 255 / 86%);
+  background: #f1f5f2;
   gap: 2rem;
-  box-shadow: 0 1.8rem 5.4rem rgb(43 26 11 / 8%);
+  box-shadow: none;
 }
 
 .avatar {
   display: grid;
   width: 7.2rem;
   height: 7.2rem;
-  border-radius: 2.2rem;
-  background:
-    radial-gradient(circle at 30% 30%, rgb(255 255 255 / 84%), transparent 48%),
+  border-radius: .8rem;
+  background: radial-gradient(circle at 30% 30%, rgb(255 255 255 / 84%), transparent 48%),
     linear-gradient(135deg, $color-accent, $color-accent-deep);
 
   @include text(h3);
@@ -116,24 +119,30 @@ defineProps<{
   background: rgba($color-accent, 0.72);
 }
 
-@include respond-to(mobile) {
-  .card {
+.card {
+  @include respond-to(mobile) {
     padding: 2rem;
-    border-radius: 2.2rem;
+    border-radius: .8rem;
   }
+}
 
-  .avatar {
+.avatar {
+  @include respond-to(mobile) {
     width: 6.4rem;
     height: 6.4rem;
-    border-radius: 1.8rem;
+    border-radius: .8rem;
   }
+}
 
-  .name {
+.name {
+  @include respond-to(mobile) {
     @include text(h5);
   }
+}
 
-  .expertise,
+.expertise,
   .list li {
+  @include respond-to(mobile) {
     @include text(p3);
   }
 }

@@ -4,47 +4,44 @@
 @use "variables" as *;
 
 @function breakpoint-max($name, $bp: $breakpoints) {
-    $next: breakpoint-next($name, $bp);
+  $next: breakpoint-next($name, $bp);
+  @if $next {
+    @return breakpoint-min($next, $bp) - .02;
+  }
 
-    @if $next {
-        @return breakpoint-min($next, $bp) - .02;
-    }
-
-    @return null;
+  @return null;
 }
 
 @function breakpoint-min($name, $bp: $breakpoints) {
-    $min: map.get($bp, $name);
+  $min: map.get($bp, $name);
+  @if $min != null and $min != 0 {
+    @return $min;
+  }
 
-    @if $min != null and $min != 0 {
-        @return $min;
-    }
-
-    @return null;
+  @return null;
 }
 
 @function breakpoint-next($name, $bp: $breakpoints, $breakpoint-names: map.keys($bp)) {
-    $n: list.index($breakpoint-names, $name);
+  $n: list.index($breakpoint-names, $name);
+  @if $n != null and $n < list.length($breakpoint-names) {
+    @return list.nth($breakpoint-names, $n + 1);
+  }
 
-    @if $n != null and $n < list.length($breakpoint-names) {
-        @return list.nth($breakpoint-names, $n + 1);
-    }
-
-    @return null;
+  @return null;
 }
 
 @function breakpoint-infix($name, $bp: $breakpoints) {
-    @if breakpoint-min($name, $bp) == null {
-        @return "";
-    }
+  @if breakpoint-min($name, $bp) == null {
+    @return "";
+  }
 
-    @return "-#{$name}";
+  @return "-#{$name}";
 }
 
 @function get-breakpoint($name, $bp: $breakpoints) {
-    @return map.get($bp, $name);
+  @return map.get($bp, $name);
 }
 
 @function rgb-from-hex($hex) {
-    @return color.red($hex), color.green($hex), color.blue($hex);
+  @return color.red($hex), color.green($hex), color.blue($hex);
 }

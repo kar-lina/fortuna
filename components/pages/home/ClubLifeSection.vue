@@ -13,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="content.id" class="section">
+  <section :id="content.id" class="section" :class="$style.ClubLifeSection">
     <div class="container">
       <div :class="$style.layout">
         <SectionHeading
@@ -56,6 +56,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.ClubLifeSection {
+  --component-root: 1;
+}
+
 .layout {
   display: grid;
   gap: 2.8rem;
@@ -69,7 +73,7 @@ defineProps<{
 
 .card {
   overflow: hidden;
-  border-radius: 2.4rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
 }
 
@@ -130,22 +134,26 @@ defineProps<{
   flex-wrap: wrap;
 }
 
-@include respond-to(tablet-medium) {
-  .grid {
+.grid {
+  @include respond-to(tablet-medium) {
     grid-template-columns: 1fr;
   }
 }
 
-@include respond-to(mobile) {
-  .caption {
+.caption {
+  @include respond-to(mobile) {
     padding: 1.6rem;
   }
+}
 
-  .cardTitle {
+.cardTitle {
+  @include respond-to(mobile) {
     @include text(h4);
   }
+}
 
-  .cardText {
+.cardText {
+  @include respond-to(mobile) {
     @include text(p3);
   }
 }

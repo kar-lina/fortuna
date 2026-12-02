@@ -16,7 +16,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="content.id" class="section">
+  <section :id="content.id" class="section" :class="$style.ProgramsSection">
     <div class="container">
       <div :class="$style.layout">
         <SectionHeading
@@ -52,6 +52,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.ProgramsSection {
+  --component-root: 1;
+}
+
 .layout {
   display: grid;
   gap: 2.8rem;
@@ -67,9 +71,8 @@ defineProps<{
   display: grid;
   gap: 2.2rem;
   padding: 2.8rem;
-  border-radius: 3.2rem;
-  background:
-    radial-gradient(circle at top right, rgba($color-accent, 0.18), transparent 28%),
+  border-radius: .8rem;
+  background: radial-gradient(circle at top right, rgba($color-accent, 0.18), transparent 28%),
     rgb(22 22 22 / 98%);
 }
 
@@ -79,22 +82,24 @@ defineProps<{
   gap: 1.8rem;
 }
 
-@include respond-to(tablet) {
-  .categories,
+.categories,
   .featuredGrid {
+  @include respond-to(tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@include respond-to(mobile) {
-  .categories,
+.categories,
   .featuredGrid {
+  @include respond-to(mobile) {
     grid-template-columns: 1fr;
   }
+}
 
-  .featuredBlock {
+.featuredBlock {
+  @include respond-to(mobile) {
     padding: 1.6rem;
-    border-radius: 2.4rem;
+    border-radius: .8rem;
   }
 }
 </style>

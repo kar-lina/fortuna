@@ -12,7 +12,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="content.id" class="section">
+  <section :id="content.id" class="section" :class="$style.FirstVisitSection">
     <div class="container">
       <div :class="$style.layout">
         <SectionHeading
@@ -34,6 +34,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.FirstVisitSection {
+  --component-root: 1;
+}
+
 .layout {
   display: grid;
   gap: 3rem;
@@ -48,9 +52,9 @@ defineProps<{
 .card {
   display: grid;
   padding: 2.4rem;
-  border-radius: 2.6rem;
+  border-radius: .8rem;
   border: .1rem solid rgba($color-text, 0.08);
-  background: rgb(255 255 255 / 86%);
+  background: #edf4f1;
   gap: 1.4rem;
 }
 
@@ -76,27 +80,33 @@ defineProps<{
   color: rgba($color-text, 0.76);
 }
 
-@include respond-to(tablet) {
-  .steps {
+.steps {
+  @include respond-to(tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@include respond-to(mobile) {
-  .steps {
+.steps {
+  @include respond-to(mobile) {
     grid-template-columns: 1fr;
   }
+}
 
-  .card {
+.card {
+  @include respond-to(mobile) {
     padding: 2rem;
-    border-radius: 2.2rem;
+    border-radius: .8rem;
   }
+}
 
-  .title {
+.title {
+  @include respond-to(mobile) {
     @include text(h4);
   }
+}
 
-  .text {
+.text {
+  @include respond-to(mobile) {
     @include text(p3);
   }
 }

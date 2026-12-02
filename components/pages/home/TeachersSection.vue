@@ -13,7 +13,7 @@ defineProps<{
 </script>
 
 <template>
-  <section :id="content.id" class="section">
+  <section :id="content.id" class="section" :class="$style.TeachersSection">
     <div class="container">
       <div :class="$style.layout">
         <SectionHeading
@@ -35,6 +35,10 @@ defineProps<{
 </template>
 
 <style module lang="scss">
+.TeachersSection {
+  --component-root: 1;
+}
+
 .layout {
   display: grid;
   gap: 2.8rem;
@@ -46,14 +50,14 @@ defineProps<{
   gap: 1.8rem;
 }
 
-@include respond-to(tablet) {
-  .grid {
+.grid {
+  @include respond-to(tablet) {
     grid-template-columns: 1fr;
   }
 }
 
-@include respond-to(mobile) {
-  .layout {
+.layout {
+  @include respond-to(mobile) {
     gap: 2rem;
   }
 }
